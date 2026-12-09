@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { EDUCATION, FEATURED, HONOURS, MAILTO, ROLES, SITE, SKILL_GROUPS, SUMMARY } from '../data/profile.ts';
+const resumeProjects = FEATURED.filter((p) => ['rag-lens', 'Clear-Thought-MCP-server', 'go-vault', 'agent-plugins', 'OmniDistribute', 'deploy-kit'].includes(p.repo ?? ''));
+---
+<Base title="Resume" description="Resume of Chirag Singhal, backend and applied AI engineer. Read it here or download the printable PDF." path="/resume/">
+  <div class="cluster no-print">
+    <a class="btn" href="/resume/chirag-singhal-resume.pdf" download>Download PDF resume</a>
+    <button class="btn btn--secondary" type="button" id="print-resume">Print this page</button>
+  </div>
+
+  <article class="resume" aria-labelledby="resume-name">
+    <header>
+      <h1 id="resume-name">{SITE.name}</h1>
+      <p class="lede">{SITE.role}. SAP CPQ and Lead-to-Cash.</p>
+      <p class="cluster resume-contact">
+        <a href={MAILTO}>{SITE.email}</a>
+        <a href={SITE.github}>github.com/chirag127</a>
+        <a href={SITE.linkedin}>linkedin.com/in/chirag127</a>
+        <a href={`${SITE.url}/`}>chirag127.com</a>
+        <span>{SITE.location}</span>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>{SUMMARY}</p>
+
+    <h2>Experience</h2>
+    {ROLES.map((r) => (
+      <section class="entry">
+        <h3>{r.title}, {r.org}</h3>
+        <p class="meta">{r.start} to {r.end}. {r.mode}.</p>
+        <ul>
+          {r.points.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+    ))}
+
+    <h2>Selected projects</h2>
+    <ul>
+      {resumeProjects.map((p) => (
+        <li><strong>{p.name}</strong> ({p.tech.join(', ')}). {p.text} <a href={p.url}>Code for {p.name}</a></li>
+      ))}
+    </ul>
+
+    <h2>Skills</h2>
+    <dl>
+      {SKILL_GROUPS.slice(0, 6).map((g) => (
+        <>
+          <dt>{g.title}</dt>
+          <dd>{g.items.join(', ')}</dd>
+        </>
+      ))}
+    </dl>
+
+    <h2>Education</h2>
+    <ul>
+      {EDUCATION.map((e) => <li><strong>{e.title}</strong>, {e.org}, {e.years}. {e.note}</li>)}
+      {HONOURS.map((h) => <li>{h}</li>)}
+    </ul>
+  </article>
+</Base>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => window.print());
+</script>

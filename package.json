@@ -1,0 +1,35 @@
+{
+  "name": "chirag127.com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Chirag Singhal, backend and applied AI engineer. Astro static site, Clear Paper design, served by one Cloudflare Worker with static assets.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/resume-pdf.ts",
+    "serve": "node scripts/serve.ts",
+    "lint": "npm run lint:css",
+    "lint:css": "stylelint \"public/site.css\"",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "sync:clear-paper": "node scripts/sync-clear-paper.ts",
+    "deploy:preview": "wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "stylelint": "18.2.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
+  }
+}

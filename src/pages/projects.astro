@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { FEATURED, SITE } from '../data/profile.ts';
+import { BUILD_DATE, getRepos } from '../lib/data.ts';
+import { mergeFeatured, moreRepos } from '../lib/github.ts';
+
+const repos = await getRepos();
+const featured = mergeFeatured(FEATURED, repos);
+const rest = moreRepos(repos, FEATURED, SITE.githubUser);
+const own = repos.filter((r) => !r.fork);
+const totalStars = own.reduce((n, r) => n + r.stars, 0);
+const tracks = ['Applied AI', 'Backend', 'Platform', 'Product'] as const;
+---
+<Base title="Projects" description="Open-source projects by Chirag Singhal: RAG services, MCP servers, Go microservices, agent plugins and web tools. Live data from GitHub." path="/projects/">
+  <h1>Projects</h1>
+  <p class="lede">Open-source work, applied AI and backend first.</p>
+  <p>
+    {own.length} public repositories with {totalStars} stars in total, read from GitHub on {BUILD_DATE}.
+    Archived projects are finished and kept read-only.
+  </p>
+
+  {tracks.map((t) => {
+    const items = featured.filter((p) => p.track === t);
+    return items.length > 0 && (
+      <section aria-labelledby={`track-${t.replace(/\W+/g, '-')}`}>
+        <h2 id={`track-${t.replace(/\W+/g, '-')}`}>{t}</h2>
+        <div class="card-grid">
+          {items.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </section>
+    );
+  })}
+
+  <section aria-labelledby="more">
+    <h2 id="more">More public repositories</h2>
+    <p>Active repositories that are not forks, sorted by stars, then by the latest push.</p>
+    <details>
+      <summary>Show {rest.length} more repositories</summary>
+      <ul class="repo-list">
+        {rest.map((r) => (
+          <li>
+            <a href={r.url}>{r.name}</a>
+            <span class="meta">{[r.language, r.stars > 0 ? `${r.stars} ${r.stars === 1 ? 'star' : 'stars'}` : null].filter(Boolean).join(', ')}</span>
+            <p>{r.description}</p>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <p><a href={`${SITE.github}?tab=repositories`}>All repositories on GitHub</a></p>
+  </section>
+</Base>

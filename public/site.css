@@ -1,0 +1,146 @@
+/* chirag127.com layout on top of clear-paper.css. Token variables only (see .stylelintrc.json). */
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.brand:visited {
+  color: var(--color-text);
+}
+
+.lede {
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  font-weight: 700;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 48em) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.avatar {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  border: var(--border-width) solid var(--color-border);
+}
+
+.card-title {
+  margin-top: 0;
+}
+
+.tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tags li {
+  margin: 0;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-canvas);
+  font-size: var(--text-small);
+}
+
+.tags--large li {
+  font-size: var(--text-body);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+}
+
+.entry + .entry {
+  margin-top: var(--space-4);
+}
+.entry h2,
+.entry h3 {
+  margin-bottom: var(--space-1);
+}
+
+.repo-list,
+.post-list,
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.repo-list li,
+.post-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.repo-list p {
+  margin: var(--space-1) 0 0;
+}
+.repo-list .meta {
+  margin-left: var(--space-1);
+}
+
+.footer-links li {
+  margin: 0;
+}
+
+.footer-links a,
+.post-list a,
+.repo-list a,
+.resume-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+.project .cluster a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none;
+  }
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+  .resume h2 {
+    margin-top: var(--space-3);
+  }
+  a[href^="mailto"]::after {
+    content: "";
+  }
+}

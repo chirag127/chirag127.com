@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { CPQ_COMPETENCIES, ROLES } from '../data/profile.ts';
+---
+<Base title="Experience" description="Work history of Chirag Singhal: Tata Consultancy Services (SAP CPQ, applied AI) and QRsay.com (full-stack backend)." path="/experience/">
+  <h1>Experience</h1>
+  <p class="lede">Over 3 years of backend, full-stack and applied AI work since July 2023.</p>
+
+  {ROLES.map((r) => (
+    <article class="entry" aria-labelledby={`role-${r.startIso}`}>
+      <h2 id={`role-${r.startIso}`}>{r.title}, {r.org}</h2>
+      <p class="meta">
+        <time datetime={r.startIso}>{r.start}</time> to {r.endIso ? <time datetime={r.endIso}>{r.end}</time> : r.end}. {r.mode}.
+      </p>
+      <ul class="tags" aria-label="Technologies">
+        {r.stack.map((s) => <li>{s}</li>)}
+      </ul>
+      <ul>
+        {r.points.map((p) => <li>{p}</li>)}
+      </ul>
+    </article>
+  ))}
+
+  <h2>SAP CPQ and Lead-to-Cash strengths</h2>
+  <p>
+    Enterprise quoting is where backend rules, data and money meet. These are the areas I work in every day,
+    which pair well with backend and AI roles in sales, pricing and order systems.
+  </p>
+  <dl>
+    {CPQ_COMPETENCIES.map((c) => (
+      <>
+        <dt>{c.area}</dt>
+        <dd>{c.text}</dd>
+      </>
+    ))}
+  </dl>
+  <p><a href="/resume/">See the full resume</a></p>
+</Base>

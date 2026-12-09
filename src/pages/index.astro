@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { FEATURED, HIGHLIGHTS, MAILTO, SITE, ROLES } from '../data/profile.ts';
+import { BUILD_DATE, getRepos } from '../lib/data.ts';
+import { mergeFeatured } from '../lib/github.ts';
+import { personSchema, profilePageSchema } from '../lib/jsonld.ts';
+
+const repos = await getRepos();
+const featured = mergeFeatured(FEATURED, repos).slice(0, 4);
+const publicRepos = repos.filter((r) => !r.fork).length;
+const description = 'Chirag Singhal is a backend and applied AI engineer in India: APIs, event pipelines, RAG and agent tooling, with SAP CPQ and Lead-to-Cash experience.';
+---
+<Base title="Home" description={description} path="/" schema={[personSchema(), profilePageSchema('/', `${SITE.name}, ${SITE.role}`, BUILD_DATE)]}>
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <h1 id="intro">{SITE.name}</h1>
+      <p class="lede">Backend and applied AI engineer.</p>
+      <p>
+        I build APIs, event-driven pipelines, retrieval (RAG) systems and tools for AI agents. I am a
+        {' '}{ROLES[0].title} at {ROLES[0].org}, where I work on SAP CPQ and Lead-to-Cash.
+      </p>
+      <p>Open to backend and applied AI engineering roles.</p>
+      <p class="cluster">
+        <a class="btn" href="/resume/">Read my resume</a>
+        <a class="btn btn--secondary" href="/projects/">See projects</a>
+        <a class="btn btn--secondary" href={MAILTO}>Email me</a>
+      </p>
+    </div>
+    <img class="avatar" src={SITE.avatar} alt="Photo of Chirag Singhal" width="160" height="160" />
+  </section>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What I do</h2>
+    <div class="card-grid">
+      {HIGHLIGHTS.map((h) => (
+        <div class="card">
+          <h3 class="card-title">{h.title}</h3>
+          <p>{h.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="selected">
+    <h2 id="selected">Selected projects</h2>
+    <div class="card-grid">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <p><a href="/projects/">All projects, including {publicRepos} public repositories</a></p>
+  </section>
+
+  <section aria-labelledby="facts">
+    <h2 id="facts">In short</h2>
+    <ul>
+      <li>3+ years of software work since July 2023: backend, full stack and applied AI.</li>
+      <li>Built a hybrid-RAG search system over 100+ onboarding videos and 40+ decks at work.</li>
+      <li>Open-source MCP servers and agent plugins used with AI coding agents.</li>
+      <li>B.Tech in Computer Science, rank 1 in the branch. JEE Advanced 2020 AIR 11870.</li>
+    </ul>
+  </section>
+</Base>

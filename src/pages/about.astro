@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { COURSES, EDUCATION, HONOURS, MAILTO, SITE, SUMMARY } from '../data/profile.ts';
+import { BUILD_DATE } from '../lib/data.ts';
+import { personSchema, profilePageSchema } from '../lib/jsonld.ts';
+const courseCount = COURSES.reduce((n, g) => n + g.items.length, 0);
+---
+<Base
+  title="About"
+  description="About Chirag Singhal: background, education, certifications and how he works."
+  path="/about/"
+  schema={[personSchema(), profilePageSchema('/about/', `About ${SITE.name}`, BUILD_DATE)]}
+>
+  <h1>About me</h1>
+  <p class="lede">I like problems where data, APIs and AI meet real business rules.</p>
+  <p>{SUMMARY}</p>
+  <p>
+    My path runs from a food-commerce startup, where I built order pipelines and payments, to enterprise
+    quoting at scale. Pricing, approvals and order flows taught me to respect business rules. AI work taught
+    me to measure: every retrieval system I build ships with an evaluation set.
+  </p>
+
+  <h2>How I work</h2>
+  <ul>
+    <li>Small, tested changes. Tests and CI come first, not last.</li>
+    <li>Measure before claiming: latency numbers, retrieval scores, error rates.</li>
+    <li>Accessible by default. I built the Clear Paper design system, which this site uses.</li>
+    <li>Open source when I can. Most of my side projects are public on GitHub.</li>
+  </ul>
+
+  <h2>Education</h2>
+  {EDUCATION.map((e) => (
+    <div class="entry">
+      <h3>{e.title}</h3>
+      <p class="meta">{e.org}, {e.years}</p>
+      <p>{e.note}</p>
+    </div>
+  ))}
+
+  <h2>Honours and certifications</h2>
+  <ul>
+    {HONOURS.map((h) => <li>{h}</li>)}
+  </ul>
+
+  <h2>Continued learning</h2>
+  <p>{courseCount} completed courses on Udemy Business, grouped by topic.</p>
+  {COURSES.map((g) => (
+    <details>
+      <summary>{g.group} ({g.items.length})</summary>
+      <ul>
+        {g.items.map((c) => <li>{c}</li>)}
+      </ul>
+    </details>
+  ))}
+
+  <h2>Get in touch</h2>
+  <p>
+    The fastest way is email: <a href={MAILTO}>{SITE.email}</a>. More options are on the
+    {' '}<a href="/contact/">contact page</a>.
+  </p>
+</Base>

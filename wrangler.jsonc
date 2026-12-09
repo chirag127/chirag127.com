@@ -1,0 +1,15 @@
+{
+  // One Worker with static assets only (no Pages, no Worker script).
+  // Preview: `npm run deploy:preview` publishes to <name>.<account>.workers.dev.
+  // No routes or custom domains here on purpose: chirag127.com DNS is not touched.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "chirag127-com",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

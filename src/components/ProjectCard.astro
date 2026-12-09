@@ -1,0 +1,25 @@
+---
+import type { FeaturedWithStats } from '../lib/github.ts';
+interface Props {
+  project: FeaturedWithStats;
+  level?: 'h2' | 'h3';
+}
+const { project: p, level = 'h3' } = Astro.props;
+const Heading = level;
+---
+<article class="card project">
+  <p class="meta">{p.track}</p>
+  <Heading class="card-title">{p.name}</Heading>
+  <p>{p.text}</p>
+  <ul class="tags" aria-label="Technologies">
+    {p.tech.map((t) => <li>{t}</li>)}
+  </ul>
+  <p class="meta">
+    {p.stars !== null && <span>{p.stars} {p.stars === 1 ? 'star' : 'stars'} on GitHub. </span>}
+    {p.archived && <span>Archived: finished and kept read-only. </span>}
+  </p>
+  <p class="cluster">
+    <a href={p.url}>Code for {p.name}</a>
+    {p.live && <a href={p.live}>Live site for {p.name}</a>}
+  </p>
+</article>

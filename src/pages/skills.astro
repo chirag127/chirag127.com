@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SKILL_GROUPS } from '../data/profile.ts';
+import { BUILD_DATE, getRepos } from '../lib/data.ts';
+import { languageCounts } from '../lib/github.ts';
+
+const repos = await getRepos();
+const langs = languageCounts(repos, 10);
+---
+<Base title="Skills" description="Skills of Chirag Singhal: Python, TypeScript and Go backends, RAG and LLM systems, MCP servers, SAP CPQ, data stores and DevOps." path="/skills/">
+  <h1>Skills</h1>
+  <p class="lede">Backend and applied AI first, SAP CPQ as a domain strength.</p>
+
+  {SKILL_GROUPS.map((g) => (
+    <section aria-labelledby={`g-${g.title.replace(/\W+/g, '-')}`}>
+      <h2 id={`g-${g.title.replace(/\W+/g, '-')}`}>{g.title}</h2>
+      <ul class="tags tags--large">
+        {g.items.map((i) => <li>{i}</li>)}
+      </ul>
+    </section>
+  ))}
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Languages in my public repositories</h2>
+    <p>Counted from each repository's main language on GitHub, forks excluded, on {BUILD_DATE}.</p>
+    <table class="table">
+      <caption>Top {langs.length} languages by number of repositories</caption>
+      <thead>
+        <tr><th scope="col">Language</th><th scope="col">Repositories</th></tr>
+      </thead>
+      <tbody>
+        {langs.map((l) => (
+          <tr><th scope="row" data-label="Language">{l.language}</th><td data-label="Repositories">{l.count}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p><a href="/projects/">See the projects behind these skills</a></p>
+  </section>
+</Base>
