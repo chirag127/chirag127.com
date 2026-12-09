@@ -21,6 +21,7 @@ const BANNED: [string, RegExp][] = [
   ['family business', /Pashu|Sri Ganesh/i],
   ['private data files', /networth|habitica|gmail-|fit-daily|notion-journal/i],
   ['target employer', /deloitte/i],
+  ['former employer name', /qrsay/i],
 ];
 
 describe('privacy guard', () => {

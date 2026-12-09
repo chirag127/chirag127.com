@@ -21,7 +21,8 @@ Cloudflare Worker with static assets (`wrangler.jsonc`, no Pages).
 | --- | --- | --- |
 | Build | `npm run build` | `resume PDF written: dist/resume/chirag-singhal-resume.pdf (... bytes)` |
 | Lint | `npm run lint` | no errors, exit 0 |
-| Unit tests | `npm run test:unit` | `Tests  21 passed (21)` |
+| Typecheck | `npm run typecheck` | `- 0 errors` |
+| Unit tests | `npm run test:unit` | `Tests  25 passed (25)` |
 | E2E tests (axe AAA, 390px and 1440px) | `npm run test:e2e` | `58 passed` |
 | Preview deploy | `npm run deploy:preview` | a `*.workers.dev` URL |
 

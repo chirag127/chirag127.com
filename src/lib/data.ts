@@ -5,6 +5,7 @@
 import { SITE } from '../data/profile.ts';
 import { fetchRepos, type Repo } from './github.ts';
 import { devPosts, parseRss, type Post } from './feeds.ts';
+import { fetchNpmPackages, type NpmPackage } from './npm.ts';
 
 let repos: Promise<Repo[]> | undefined;
 let oriz: Promise<Post[]> | undefined;
@@ -31,6 +32,17 @@ export function getDevPosts(): Promise<Post[]> {
     devPosts(JSON.parse(t)),
   );
   return dev;
+}
+
+let npm: Promise<NpmPackage[]> | undefined;
+
+/** Optional section: an npm failure logs and yields [] instead of failing the build. */
+export function getNpmPackages(): Promise<NpmPackage[]> {
+  // Packages tied to private data (see tests/unit/privacy.test.ts) are never listed.
+  npm ??= fetchNpmPackages(SITE.githubUser).then(list =>
+    list.filter(p => !/networth|habitica|gmail-|fit-daily|notion-journal/i.test(p.name)),
+  );
+  return npm;
 }
 
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);

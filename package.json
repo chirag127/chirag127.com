@@ -14,6 +14,7 @@
     "serve": "node scripts/serve.ts",
     "lint": "npm run lint:css",
     "lint:css": "stylelint \"public/site.css\"",
+    "typecheck": "astro check",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
@@ -25,10 +26,12 @@
     "astro": "7.4.14"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "stylelint": "18.2.0",
+    "typescript": "6.0.3",
     "vitest": "5.1.2",
     "wrangler": "4.172.1"
   }

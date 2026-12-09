@@ -82,7 +82,7 @@ export const ROLES: Role[] = [
   },
   {
     title: 'Software Developer, Full Stack',
-    org: 'QRsay.com',
+    org: 'Food-commerce startup',
     mode: 'Remote',
     start: 'Jul 2023',
     end: 'May 2025',

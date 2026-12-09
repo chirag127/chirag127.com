@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { FEATURED, SITE } from '../data/profile.ts';
-import { BUILD_DATE, getRepos } from '../lib/data.ts';
+import { BUILD_DATE, getNpmPackages, getRepos } from '../lib/data.ts';
 import { mergeFeatured, moreRepos } from '../lib/github.ts';
 
 const repos = await getRepos();
+const npmPackages = await getNpmPackages();
 const featured = mergeFeatured(FEATURED, repos);
 const rest = moreRepos(repos, FEATURED, SITE.githubUser);
 const own = repos.filter((r) => !r.fork);
@@ -49,4 +50,20 @@ const tracks = ['Applied AI', 'Backend', 'Platform', 'Product'] as const;
     </details>
     <p><a href={`${SITE.github}?tab=repositories`}>All repositories on GitHub</a></p>
   </section>
+
+  {npmPackages.length > 0 && (
+    <section aria-labelledby="npm">
+      <h2 id="npm">npm packages</h2>
+      <p>{npmPackages.length} {npmPackages.length === 1 ? 'package' : 'packages'} published on npm, read from the npm registry on {BUILD_DATE}.</p>
+      <ul class="repo-list">
+        {npmPackages.map((p) => (
+          <li>
+            <a href={p.url}>{p.name}</a>
+            <span class="meta">version {p.version}</span>
+            {p.description && <p>{p.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
