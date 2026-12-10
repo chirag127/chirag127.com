@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CardList from '../../components/CardList.astro';
+import { PRINCIPLES } from '../../data/personal.ts';
+---
+
+<Site title="Philosophy" description="Seven engineering principles Chirag Singhal works by." path="/me/philosophy/" flag="mePhilosophy">
+  <PageIntro title="Philosophy" lede="Engineering principles I work by." />
+  <CardList items={PRINCIPLES.map(p => ({ kicker: p.n, title: p.title, body: p.body }))} headingLevel="h2" />
+</Site>

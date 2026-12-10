@@ -1,0 +1,198 @@
+---
+// One layout for every page: SEO head (canonical, Open Graph, JSON-LD, breadcrumbs), header, footer,
+// per-page on/off flag, optional ad slot below the content, and consent-gated analytics.
+import '../styles/globals.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE } from '../data/profile.ts';
+import { isPageEnabled, PAGE_FLAGS_META, type PageFlagKey } from '../data/page-flags.ts';
+import { graph, personSchema } from '../lib/jsonld.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  flag?: PageFlagKey;
+  schema?: object[];
+  noindex?: boolean;
+}
+const { title, description, path, flag, schema, noindex = false } = Astro.props;
+const enabled = flag ? isPageEnabled(flag) : true;
+const canonical = new URL(path, SITE.url).href;
+const pageTitle = path === '/' ? `${SITE.name}, ${SITE.role}` : `${title} | ${SITE.name}`;
+const segs = path.split('/').filter(Boolean);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  ...segs.map((s, i) => {
+    const href = `/${segs.slice(0, i + 1).join('/')}/`;
+    const meta = PAGE_FLAGS_META.find(m => m.path === href);
+    const fallback = s.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+    return { label: i === segs.length - 1 ? title : (meta?.label ?? fallback), href };
+  }),
+];
+const breadcrumbLd =
+  segs.length > 0
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.label,
+            item: new URL(c.href, SITE.url).href,
+          })),
+        },
+      ]
+    : [];
+const ld = graph([...(schema && schema.length > 0 ? schema : [personSchema()]), ...breadcrumbLd]);
+const robots = noindex || !enabled ? 'noindex, follow' : 'index, follow';
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // shadcn/ui dark mode: localStorage "theme" is "light" or "dark"; absent means the system setting.
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {}
+        const dark = stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content={path === '/' ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.avatar} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" is:inline set:html={ld} />
+    {
+      cfToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: cfToken })}
+        />
+      )
+    }
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <a
+      href="#main"
+      class="skip-link sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >Skip to main content</a
+    >
+    <SiteHeader path={path} />
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl px-4 pt-4 pb-12 sm:px-6">
+      {
+        segs.length > 0 && (
+          <div data-print-hide class="mb-6 flex flex-wrap items-center justify-between gap-2">
+            <nav aria-label="Breadcrumb">
+              <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                {crumbs.map((c, i) => (
+                  <li class="flex items-center gap-1.5">
+                    {i > 0 && <span aria-hidden="true">/</span>}
+                    {i === crumbs.length - 1 ? (
+                      <span aria-current="page" class="font-medium text-foreground">
+                        {c.label}
+                      </span>
+                    ) : (
+                      <a href={c.href} class="hover:text-foreground hover:underline">
+                        {c.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <button
+              type="button"
+              data-pin={path}
+              data-pin-title={title}
+              aria-pressed="false"
+              class="inline-flex h-8 items-center rounded-md border border-border bg-background px-3 text-sm font-medium shadow-xs hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              Pin page
+            </button>
+          </div>
+        )
+      }
+      {
+        enabled ? (
+          <slot />
+        ) : (
+          <section class="rounded-xl border border-border bg-card p-6">
+            <h1 class="text-3xl font-semibold tracking-tight">{title}</h1>
+            <p class="mt-3 text-muted-foreground">
+              This page is switched off for now. The owner can turn it back on at any time.
+            </p>
+            <p class="mt-3">
+              <a class="font-medium underline underline-offset-4" href="/">
+                Back to the home page
+              </a>
+            </p>
+          </section>
+        )
+      }
+      {enabled && <AdSlot />}
+    </main>
+    <SiteFooter />
+    <ConsentBanner />
+    <script>
+      // Page pins: saved on this device; the Account page can sync them after sign-in.
+      const KEY = 'c127:pins';
+      type Pin = { path: string; title: string; at: number };
+      const read = (): Pin[] => {
+        try {
+          const v = JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown;
+          return Array.isArray(v) ? (v as Pin[]) : [];
+        } catch {
+          return [];
+        }
+      };
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-pin]')) {
+        const path = btn.dataset.pin ?? '';
+        const sync = () => {
+          const on = read().some(p => p.path === path);
+          btn.setAttribute('aria-pressed', String(on));
+          btn.textContent = on ? 'Pinned' : 'Pin page';
+        };
+        sync();
+        btn.addEventListener('click', () => {
+          const pins = read();
+          const next = pins.some(p => p.path === path)
+            ? pins.filter(p => p.path !== path)
+            : [...pins, { path, title: btn.dataset.pinTitle ?? path, at: Date.now() }];
+          try {
+            localStorage.setItem(KEY, JSON.stringify(next.slice(-100)));
+          } catch {}
+          sync();
+        });
+      }
+    </script>
+  </body>
+</html>

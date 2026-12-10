@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { Badge } from '@/components/ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { SOURCES, fmtDay } from '../../lib/feeds-data.ts';
+const label: Record<string, string> = { live: 'Live', empty: 'Empty', snapshot: 'Snapshot', unavailable: 'Unavailable', dropped: 'Dropped' };
+---
+
+<Site title="Sources" description="Status of every data source behind chirag127.com: live, snapshot, unavailable or dropped." path="/me/sources/" flag="meSources">
+  <PageIntro title="Sources" lede="Where every feed comes from and how it is doing." note={`Last refresh: ${fmtDay(SOURCES.generatedAt)}. A failing source keeps its last snapshot.`} />
+  <div class="rounded-xl border border-border">
+    <Table>
+      <TableHeader>
+        <TableRow><TableHead>Source</TableHead><TableHead>Feeds</TableHead><TableHead>Auth</TableHead><TableHead>State</TableHead><TableHead>Note</TableHead></TableRow>
+      </TableHeader>
+      <TableBody>
+        {SOURCES.sources.map(s => (
+          <TableRow>
+            <TableCell className="font-medium">{s.name}</TableCell>
+            <TableCell>{s.feeds}</TableCell>
+            <TableCell>{s.auth}</TableCell>
+            <TableCell><Badge variant={s.state === 'live' ? 'default' : 'outline'}>{label[s.state] ?? s.state}</Badge></TableCell>
+            <TableCell className="min-w-64 whitespace-normal text-muted-foreground">{s.note}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </div>
+</Site>

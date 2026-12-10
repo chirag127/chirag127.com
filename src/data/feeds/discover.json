@@ -1,0 +1,873 @@
+{
+  "rows": [
+    {
+      "id": "now-playing",
+      "title": "Now playing in cinemas",
+      "items": [
+        {
+          "title": "Between 2 Families",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/IBJ6cot7bAAsq1TTnJmKMDffBT.jpg",
+          "url": "https://www.themoviedb.org/movie/1301248",
+          "rating": 7.4
+        },
+        {
+          "title": "Avengers: Doomsday",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+          "url": "https://www.themoviedb.org/movie/1003596"
+        },
+        {
+          "title": "Spider-Man: Brand New Day",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+          "url": "https://www.themoviedb.org/movie/969681",
+          "rating": 8.4
+        },
+        {
+          "title": "Clayface",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+          "url": "https://www.themoviedb.org/movie/1400940",
+          "rating": 7.7
+        },
+        {
+          "title": "The Hunger Games: Sunrise on the Reaping",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+          "url": "https://www.themoviedb.org/movie/1300968",
+          "rating": 7.6
+        },
+        {
+          "title": "The Man with the Bag",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+          "url": "https://www.themoviedb.org/movie/1137888",
+          "rating": 6.5
+        },
+        {
+          "title": "Scene",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+          "url": "https://www.themoviedb.org/movie/1402181",
+          "rating": 7.7
+        },
+        {
+          "title": "Dune: Part Three",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+          "url": "https://www.themoviedb.org/movie/1170608"
+        },
+        {
+          "title": "Wildwood",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+          "url": "https://www.themoviedb.org/movie/791523",
+          "rating": 8.4
+        },
+        {
+          "title": "You Can See Everything",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+          "url": "https://www.themoviedb.org/movie/1765072",
+          "rating": 8.3
+        },
+        {
+          "title": "The Gallerist",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/i6UlG5u8BTsbsSnjFvcoqy68gDH.jpg",
+          "url": "https://www.themoviedb.org/movie/1379537",
+          "rating": 6.1
+        },
+        {
+          "title": "How to Rob a Bank",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+          "url": "https://www.themoviedb.org/movie/1437511",
+          "rating": 6.4
+        },
+        {
+          "title": "Dune: Part Two",
+          "subtitle": "2024 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+          "url": "https://www.themoviedb.org/movie/693134",
+          "rating": 8.1
+        },
+        {
+          "title": "Hope",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+          "url": "https://www.themoviedb.org/movie/1058424",
+          "rating": 7
+        },
+        {
+          "title": "Project Hail Mary",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+          "url": "https://www.themoviedb.org/movie/687163",
+          "rating": 8.6
+        },
+        {
+          "title": "Hexed",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+          "url": "https://www.themoviedb.org/movie/1538497",
+          "rating": 6.4
+        },
+        {
+          "title": "Dune",
+          "subtitle": "2021 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+          "url": "https://www.themoviedb.org/movie/438631",
+          "rating": 7.8
+        },
+        {
+          "title": "Steps",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg",
+          "url": "https://www.themoviedb.org/movie/1595124",
+          "rating": 7.3
+        },
+        {
+          "title": "Ghost Soldier",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+          "url": "https://www.themoviedb.org/movie/1562642",
+          "rating": 8.6
+        },
+        {
+          "title": "In a Holidaze",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/xJDXz51NMvxZMnLuw8Li6Z1Obhz.jpg",
+          "url": "https://www.themoviedb.org/movie/1588626",
+          "rating": 6.4
+        }
+      ]
+    },
+    {
+      "id": "trending-movies",
+      "title": "Trending films this week",
+      "items": [
+        {
+          "title": "Avengers: Doomsday",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+          "url": "https://www.themoviedb.org/movie/1003596"
+        },
+        {
+          "title": "Clayface",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+          "url": "https://www.themoviedb.org/movie/1400940",
+          "rating": 7.7
+        },
+        {
+          "title": "Dune: Part Three",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+          "url": "https://www.themoviedb.org/movie/1170608"
+        },
+        {
+          "title": "The Man with the Bag",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+          "url": "https://www.themoviedb.org/movie/1137888",
+          "rating": 6.4
+        },
+        {
+          "title": "The Odyssey",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+          "url": "https://www.themoviedb.org/movie/1368337",
+          "rating": 8
+        },
+        {
+          "title": "Wildwood",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+          "url": "https://www.themoviedb.org/movie/791523",
+          "rating": 8.3
+        },
+        {
+          "title": "How to Rob a Bank",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+          "url": "https://www.themoviedb.org/movie/1437511",
+          "rating": 6.3
+        },
+        {
+          "title": "The Gallerist",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/i6UlG5u8BTsbsSnjFvcoqy68gDH.jpg",
+          "url": "https://www.themoviedb.org/movie/1379537",
+          "rating": 6.1
+        },
+        {
+          "title": "Spider-Man: Brand New Day",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+          "url": "https://www.themoviedb.org/movie/969681",
+          "rating": 8.4
+        },
+        {
+          "title": "Whalefall",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+          "url": "https://www.themoviedb.org/movie/1255833",
+          "rating": 7.2
+        },
+        {
+          "title": "The Hunger Games: Sunrise on the Reaping",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+          "url": "https://www.themoviedb.org/movie/1300968",
+          "rating": 7.6
+        },
+        {
+          "title": "Klara and the Sun",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
+          "url": "https://www.themoviedb.org/movie/858035",
+          "rating": 6.1
+        },
+        {
+          "title": "Violent Night 2",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/7HPvgItDw9NgW3iy4tFRRuGNbuN.jpg",
+          "url": "https://www.themoviedb.org/movie/1078446",
+          "rating": 6.8
+        },
+        {
+          "title": "You Can See Everything",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+          "url": "https://www.themoviedb.org/movie/1765072",
+          "rating": 8.3
+        },
+        {
+          "title": "In a Holidaze",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/xJDXz51NMvxZMnLuw8Li6Z1Obhz.jpg",
+          "url": "https://www.themoviedb.org/movie/1588626",
+          "rating": 6.3
+        },
+        {
+          "title": "LA BOLA NEGRA",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/rAG97wRYka5eXXJW7qSFTMTLfVX.jpg",
+          "url": "https://www.themoviedb.org/movie/1422041",
+          "rating": 7.8
+        },
+        {
+          "title": "Hope",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+          "url": "https://www.themoviedb.org/movie/1058424",
+          "rating": 7
+        },
+        {
+          "title": "Scene",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+          "url": "https://www.themoviedb.org/movie/1402181",
+          "rating": 7.8
+        },
+        {
+          "title": "Street Fighter",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+          "url": "https://www.themoviedb.org/movie/1153576",
+          "rating": 6.5
+        },
+        {
+          "title": "Godzilla Minus Zero",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+          "url": "https://www.themoviedb.org/movie/1381071",
+          "rating": 7.6
+        }
+      ]
+    },
+    {
+      "id": "trending-tv",
+      "title": "Trending TV this week",
+      "items": [
+        {
+          "title": "Signal",
+          "subtitle": "2016 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/9icDiP3TCTade5zGO6BizxaIp1o.jpg",
+          "url": "https://www.themoviedb.org/tv/64840",
+          "rating": 8.1
+        },
+        {
+          "title": "Trinity",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg",
+          "url": "https://www.themoviedb.org/tv/294607",
+          "rating": 6.1
+        },
+        {
+          "title": "Sacred Jewel",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/fOQiU9RNvQDhvkGGhAS1PsphZmL.jpg",
+          "url": "https://www.themoviedb.org/tv/258862",
+          "rating": 5.7
+        },
+        {
+          "title": "Bad Monkey",
+          "subtitle": "2024 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/6M74FnsJEB2cl6w5tUMKgxvmUSm.jpg",
+          "url": "https://www.themoviedb.org/tv/130853",
+          "rating": 7.2
+        },
+        {
+          "title": "Blade Runner 2099",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
+          "url": "https://www.themoviedb.org/tv/171802",
+          "rating": 6.3
+        },
+        {
+          "title": "Pride and Prejudice",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/hWBRvMSkuSlcTwmL06EfOYcI6d8.jpg",
+          "url": "https://www.themoviedb.org/tv/288672",
+          "rating": 5.5
+        },
+        {
+          "title": "Only Murders in the Building",
+          "subtitle": "2021 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/tvdmO28R440JQVdThrNPrOl5vBm.jpg",
+          "url": "https://www.themoviedb.org/tv/107113",
+          "rating": 8.4
+        },
+        {
+          "title": "Dexter: Resurrection",
+          "subtitle": "2025 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
+          "url": "https://www.themoviedb.org/tv/259909",
+          "rating": 8.5
+        },
+        {
+          "title": "The Body",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
+          "url": "https://www.themoviedb.org/tv/291507",
+          "rating": 8
+        },
+        {
+          "title": "Maxton Hall – The World Between Us",
+          "subtitle": "2024 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/slKAbvY2CjAIyJFqoLSh1WICzg6.jpg",
+          "url": "https://www.themoviedb.org/tv/250670",
+          "rating": 8.3
+        },
+        {
+          "title": "The Devil's Hour",
+          "subtitle": "2022 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/na9wvf1AM1RUI6UuMYb6QmhKeg2.jpg",
+          "url": "https://www.themoviedb.org/tv/157061",
+          "rating": 7.2
+        },
+        {
+          "title": "One Piece",
+          "subtitle": "1999 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
+          "url": "https://www.themoviedb.org/tv/37854",
+          "rating": 8.8
+        },
+        {
+          "title": "The Lord of the Rings: The Rings of Power",
+          "subtitle": "2022 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+          "url": "https://www.themoviedb.org/tv/84773",
+          "rating": 7.2
+        },
+        {
+          "title": "Harry Potter",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/6spxkjxCcog8HR3cLsDVROsjz3h.jpg",
+          "url": "https://www.themoviedb.org/tv/224377"
+        },
+        {
+          "title": "Gift",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/jqHyLazMYJ370X4zoOfhFjhwfVt.jpg",
+          "url": "https://www.themoviedb.org/tv/302987",
+          "rating": 2
+        },
+        {
+          "title": "Yunchu's Vengeance",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/w7ESXIZRr53e09X9uJ6QugUk6it.jpg",
+          "url": "https://www.themoviedb.org/tv/310818",
+          "rating": 7
+        },
+        {
+          "title": "Bleach",
+          "subtitle": "2004 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+          "url": "https://www.themoviedb.org/tv/30984",
+          "rating": 8.3
+        },
+        {
+          "title": "MobLand",
+          "subtitle": "2025 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg",
+          "url": "https://www.themoviedb.org/tv/247718",
+          "rating": 8.7
+        },
+        {
+          "title": "Clandestine Mission",
+          "subtitle": "2026 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/a0ABnUtcrpT0KGFQWCj3lFotNvl.jpg",
+          "url": "https://www.themoviedb.org/tv/300451",
+          "rating": 6.3
+        },
+        {
+          "title": "Strike",
+          "subtitle": "2017 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/9IF5DMeUcEaPXclFAfyMGP8CRg5.jpg",
+          "url": "https://www.themoviedb.org/tv/72748",
+          "rating": 7.2
+        }
+      ]
+    },
+    {
+      "id": "top-rated-movies",
+      "title": "Top rated films",
+      "items": [
+        {
+          "title": "Batman: Knightfall Part 1: Knightfall",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/360qdtu2hLnqMu8SVHMywn420w1.jpg",
+          "url": "https://www.themoviedb.org/movie/1560520",
+          "rating": 9.1
+        },
+        {
+          "title": "Avatar Aang: The Last Airbender",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+          "url": "https://www.themoviedb.org/movie/980431",
+          "rating": 8.9
+        },
+        {
+          "title": "Swapped",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg",
+          "url": "https://www.themoviedb.org/movie/1007757",
+          "rating": 8.8
+        },
+        {
+          "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+          "subtitle": "2025 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+          "url": "https://www.themoviedb.org/movie/1311031",
+          "rating": 8.8
+        },
+        {
+          "title": "Accidental Partners",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+          "url": "https://www.themoviedb.org/movie/1632181",
+          "rating": 8.8
+        },
+        {
+          "title": "The Shawshank Redemption",
+          "subtitle": "1994 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+          "url": "https://www.themoviedb.org/movie/278",
+          "rating": 8.7
+        },
+        {
+          "title": "Facing El Chapo",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/alpf5v4UqSFawPmG9RX03Or4BDk.jpg",
+          "url": "https://www.themoviedb.org/movie/1621552",
+          "rating": 8.7
+        },
+        {
+          "title": "The Godfather",
+          "subtitle": "1972 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+          "url": "https://www.themoviedb.org/movie/238",
+          "rating": 8.7
+        },
+        {
+          "title": "Project Hail Mary",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+          "url": "https://www.themoviedb.org/movie/687163",
+          "rating": 8.6
+        },
+        {
+          "title": "12 Angry Men",
+          "subtitle": "1957 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+          "url": "https://www.themoviedb.org/movie/389",
+          "rating": 8.6
+        },
+        {
+          "title": "The Godfather Part II",
+          "subtitle": "1974 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
+          "url": "https://www.themoviedb.org/movie/240",
+          "rating": 8.6
+        },
+        {
+          "title": "Schindler's List",
+          "subtitle": "1993 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+          "url": "https://www.themoviedb.org/movie/424",
+          "rating": 8.6
+        },
+        {
+          "title": "Young Hearts",
+          "subtitle": "2024 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/iGCtYxfuvXfy0BD5m6p7vKuPOxS.jpg",
+          "url": "https://www.themoviedb.org/movie/1232449",
+          "rating": 8.6
+        },
+        {
+          "title": "Chainsaw Man - The Movie: Reze Arc",
+          "subtitle": "2025 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jRCu8F0nypHTj9O2ofVZ42FcPER.jpg",
+          "url": "https://www.themoviedb.org/movie/1218925",
+          "rating": 8.6
+        },
+        {
+          "title": "Michael",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
+          "url": "https://www.themoviedb.org/movie/936075",
+          "rating": 8.6
+        },
+        {
+          "title": "The Dark Knight",
+          "subtitle": "2008 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+          "url": "https://www.themoviedb.org/movie/155",
+          "rating": 8.5
+        },
+        {
+          "title": "Spirited Away",
+          "subtitle": "2001 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+          "url": "https://www.themoviedb.org/movie/129",
+          "rating": 8.5
+        },
+        {
+          "title": "My Dearest Assassin",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/ul4dQcA68mtSx8J56N5gEcaCCtP.jpg",
+          "url": "https://www.themoviedb.org/movie/1630423",
+          "rating": 8.5
+        },
+        {
+          "title": "The Lord of the Rings: The Return of the King",
+          "subtitle": "2003 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+          "url": "https://www.themoviedb.org/movie/122",
+          "rating": 8.5
+        },
+        {
+          "title": "The Green Mile",
+          "subtitle": "1999 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
+          "url": "https://www.themoviedb.org/movie/497",
+          "rating": 8.5
+        }
+      ]
+    },
+    {
+      "id": "on-the-air",
+      "title": "TV on the air",
+      "items": [
+        {
+          "title": "The Simpsons",
+          "subtitle": "1989 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
+          "url": "https://www.themoviedb.org/tv/456",
+          "rating": 8
+        },
+        {
+          "title": "Watch What Happens Live with Andy Cohen",
+          "subtitle": "2009 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
+          "url": "https://www.themoviedb.org/tv/22980",
+          "rating": 4.9
+        },
+        {
+          "title": "The Daily Show",
+          "subtitle": "1996 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/ixcfyK7it6FjRM36Te4OdblAq4X.jpg",
+          "url": "https://www.themoviedb.org/tv/2224",
+          "rating": 6.4
+        },
+        {
+          "title": "Running Man",
+          "subtitle": "2010 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/2Wmmu1MkqxJ48J7aySET9EKEjXz.jpg",
+          "url": "https://www.themoviedb.org/tv/33238",
+          "rating": 8.1
+        },
+        {
+          "title": "The Gilded Age",
+          "subtitle": "2022 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/tdsuFe0JVLqjxfptElRA9YFJcUE.jpg",
+          "url": "https://www.themoviedb.org/tv/81723",
+          "rating": 7.7
+        },
+        {
+          "title": "Doraemon",
+          "subtitle": "2005 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/9ZN1P32SHviL3SV51qLivxycvcx.jpg",
+          "url": "https://www.themoviedb.org/tv/65733",
+          "rating": 8.1
+        },
+        {
+          "title": "Late Night with Seth Meyers",
+          "subtitle": "2014 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/hZYQjSo7mHZ06w52mzfN8izFTwZ.jpg",
+          "url": "https://www.themoviedb.org/tv/61818",
+          "rating": 5.1
+        },
+        {
+          "title": "Binnelanders",
+          "subtitle": "2005 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/3bzECfllho8PphdYujLUIuhncJD.jpg",
+          "url": "https://www.themoviedb.org/tv/206559",
+          "rating": 5.4
+        },
+        {
+          "title": "Tomorrow Is Ours",
+          "subtitle": "2017 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/n6LIjlzlTFbowOik0EghVJUTysA.jpg",
+          "url": "https://www.themoviedb.org/tv/72879",
+          "rating": 6.2
+        },
+        {
+          "title": "Goede Tijden, Slechte Tijden",
+          "subtitle": "1990 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/p1oXgtJ0q0wAcEp3tHA5DpiynxL.jpg",
+          "url": "https://www.themoviedb.org/tv/11890",
+          "rating": 4.9
+        },
+        {
+          "title": "Kamen Rider",
+          "subtitle": "1971 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg",
+          "url": "https://www.themoviedb.org/tv/2661",
+          "rating": 6.5
+        },
+        {
+          "title": "Radio Star",
+          "subtitle": "2007 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/uRUZDsvUfIP3JUEgOC8ReBlQQUU.jpg",
+          "url": "https://www.themoviedb.org/tv/65270",
+          "rating": 5.3
+        },
+        {
+          "title": "Coronation Street",
+          "subtitle": "1960 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/5x1HXqYqPyYw7oc7Isu1lvVmwRP.jpg",
+          "url": "https://www.themoviedb.org/tv/291",
+          "rating": 5.3
+        },
+        {
+          "title": "Raw",
+          "subtitle": "1993 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/fstEe6RsyNyPUnMwNcL20iNl0nE.jpg",
+          "url": "https://www.themoviedb.org/tv/4656",
+          "rating": 6.7
+        },
+        {
+          "title": "Men on a Mission",
+          "subtitle": "2015 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/2jIi55JtYKJTL1km8qHMuUilOWo.jpg",
+          "url": "https://www.themoviedb.org/tv/70672",
+          "rating": 7.3
+        },
+        {
+          "title": "Chronicles of the Sun",
+          "subtitle": "2018 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/t6jVlbPMtZOJoAOfeoR4yQmnjXM.jpg",
+          "url": "https://www.themoviedb.org/tv/81329",
+          "rating": 6.5
+        },
+        {
+          "title": "The Voice",
+          "subtitle": "2011 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/7ah1WExcMkzbq7sARCTmcC23tBr.jpg",
+          "url": "https://www.themoviedb.org/tv/37678",
+          "rating": 5.9
+        },
+        {
+          "title": "EastEnders",
+          "subtitle": "1985 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/ETFWCToRFx45vNAsNexh31ufSE.jpg",
+          "url": "https://www.themoviedb.org/tv/1871",
+          "rating": 4.4
+        },
+        {
+          "title": "Jeopardy!",
+          "subtitle": "1984 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/11rWvQOEZBouD7wet0sWHwu7NDs.jpg",
+          "url": "https://www.themoviedb.org/tv/2912",
+          "rating": 6.9
+        },
+        {
+          "title": "Home Alone",
+          "subtitle": "2013 · TV",
+          "image": "https://image.tmdb.org/t/p/w342/1hqGagr94soBq70Lq7tPHvNmmxy.jpg",
+          "url": "https://www.themoviedb.org/tv/65282",
+          "rating": 7.2
+        }
+      ]
+    },
+    {
+      "id": "popular-movies",
+      "title": "Popular films",
+      "items": [
+        {
+          "title": "Between 2 Families",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/IBJ6cot7bAAsq1TTnJmKMDffBT.jpg",
+          "url": "https://www.themoviedb.org/movie/1301248",
+          "rating": 7.4
+        },
+        {
+          "title": "The Odyssey",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+          "url": "https://www.themoviedb.org/movie/1368337",
+          "rating": 8
+        },
+        {
+          "title": "Avengers: Doomsday",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+          "url": "https://www.themoviedb.org/movie/1003596"
+        },
+        {
+          "title": "Operation Kabul",
+          "subtitle": "2025 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/p7OeCkNKNjaTvQud5YV1jdIqiwK.jpg",
+          "url": "https://www.themoviedb.org/movie/1481600",
+          "rating": 6.6
+        },
+        {
+          "title": "Spider-Man: Brand New Day",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+          "url": "https://www.themoviedb.org/movie/969681",
+          "rating": 8.4
+        },
+        {
+          "title": "Clayface",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+          "url": "https://www.themoviedb.org/movie/1400940",
+          "rating": 7.7
+        },
+        {
+          "title": "The Hunger Games: Sunrise on the Reaping",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+          "url": "https://www.themoviedb.org/movie/1300968",
+          "rating": 7.6
+        },
+        {
+          "title": "The Man with the Bag",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+          "url": "https://www.themoviedb.org/movie/1137888",
+          "rating": 6.5
+        },
+        {
+          "title": "Scene",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+          "url": "https://www.themoviedb.org/movie/1402181",
+          "rating": 7.7
+        },
+        {
+          "title": "Street Fighter",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+          "url": "https://www.themoviedb.org/movie/1153576",
+          "rating": 6.5
+        },
+        {
+          "title": "Whalefall",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+          "url": "https://www.themoviedb.org/movie/1255833",
+          "rating": 7.2
+        },
+        {
+          "title": "Dune: Part Three",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+          "url": "https://www.themoviedb.org/movie/1170608"
+        },
+        {
+          "title": "Hansel & Gretel's Halloween",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/taNnBPN5FrJqYxsiJIqAL0KhqZ.jpg",
+          "url": "https://www.themoviedb.org/movie/1741617",
+          "rating": 6.7
+        },
+        {
+          "title": "Home Alone",
+          "subtitle": "1990 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+          "url": "https://www.themoviedb.org/movie/771",
+          "rating": 7.5
+        },
+        {
+          "title": "Wildwood",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+          "url": "https://www.themoviedb.org/movie/791523",
+          "rating": 8.4
+        },
+        {
+          "title": "You Can See Everything",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+          "url": "https://www.themoviedb.org/movie/1765072",
+          "rating": 8.3
+        },
+        {
+          "title": "The Gallerist",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/i6UlG5u8BTsbsSnjFvcoqy68gDH.jpg",
+          "url": "https://www.themoviedb.org/movie/1379537",
+          "rating": 6.1
+        },
+        {
+          "title": "How to Rob a Bank",
+          "subtitle": "2026 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+          "url": "https://www.themoviedb.org/movie/1437511",
+          "rating": 6.4
+        },
+        {
+          "title": "War of the Worlds",
+          "subtitle": "2025 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/yvirUYrva23IudARHn3mMGVxWqM.jpg",
+          "url": "https://www.themoviedb.org/movie/755898",
+          "rating": 4
+        },
+        {
+          "title": "Dune: Part Two",
+          "subtitle": "2024 · Film",
+          "image": "https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+          "url": "https://www.themoviedb.org/movie/693134",
+          "rating": 8.1
+        }
+      ]
+    }
+  ]
+}

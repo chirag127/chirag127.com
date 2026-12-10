@@ -1,0 +1,34 @@
+---
+import { MAILTO, SITE } from '../data/profile.ts';
+const year = new Date().getUTCFullYear();
+const links = [
+  ['GitHub', SITE.github],
+  ['LinkedIn', SITE.linkedin],
+  ['DEV', SITE.devto],
+  ['npm', SITE.npm],
+  ['oriz.in', SITE.oriz],
+  ['Site source', SITE.source],
+] as const;
+---
+
+<footer data-site-footer class="border-t border-border">
+  <div class="mx-auto grid max-w-6xl gap-3 px-4 py-8 text-sm text-muted-foreground sm:px-6">
+    <p>
+      {SITE.name}, {SITE.role}. Email <a class="font-medium text-foreground underline underline-offset-4" href={MAILTO}>{SITE.email}</a>.
+    </p>
+    <ul class="flex flex-wrap gap-x-4 gap-y-2">
+      {
+        links.map(([label, href]) => (
+          <li>
+            <a class="text-foreground underline underline-offset-4" href={href} rel="me">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a class="text-foreground underline underline-offset-4" href="/me/sources/">Data sources</a></li>
+      <li><a class="text-foreground underline underline-offset-4" href="/llms.txt">llms.txt</a></li>
+    </ul>
+    <p>Copyright {year} {SITE.name}. Code under the MIT licence, prose under CC-BY-4.0. Built with Astro and shadcn/ui.</p>
+  </div>
+</footer>

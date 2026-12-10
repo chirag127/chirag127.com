@@ -1,0 +1,44 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import { getNpmPackages, getRepos } from '../../lib/data.ts';
+import { ANIME, BOOKS, CODING, HEALTH, MUSIC, PRODUCTIVITY, VIDEOS, fmtNumber } from '../../lib/feeds-data.ts';
+const repos = (await getRepos()).filter(r => !r.fork);
+const npm = await getNpmPackages();
+---
+
+<Site title="Dashboard" description="Life dashboard of Chirag Singhal: code, music, reading, watching, habits and steps in one place." path="/me/stats/" flag="meStats">
+  <PageIntro title="Life dashboard" lede="Every feed on one page." />
+  <Section title="Work">
+    <StatGrid
+      stats={[
+        { label: 'Public repositories', value: fmtNumber(repos.length), href: '/work/open-source/' },
+        { label: 'GitHub stars', value: fmtNumber(repos.reduce((n, r) => n + r.stars, 0)) },
+        { label: 'npm packages', value: fmtNumber(npm.length) },
+        { label: 'Coding, 7 days', value: CODING.last7?.total || 'No data', href: '/me/wakatime/' },
+      ]}
+    />
+  </Section>
+  <Section title="Media">
+    <StatGrid
+      stats={[
+        { label: 'Top artist', value: MUSIC.topArtistsAllTime[0]?.artist ?? 'None', href: '/library/music/top-artists/' },
+        { label: 'Anime episodes', value: fmtNumber(ANIME.stats?.episodes ?? 0), href: '/library/anime/' },
+        { label: 'Books read', value: fmtNumber(BOOKS.completed.length), href: '/library/books/' },
+        { label: 'Videos watched', value: fmtNumber(VIDEOS.total), href: '/library/videos/' },
+      ]}
+    />
+  </Section>
+  <Section title="Life">
+    <StatGrid
+      stats={[
+        { label: 'Average steps, 30 days', value: fmtNumber(HEALTH.avgSteps30d), href: '/me/health/' },
+        { label: 'Days tracked', value: fmtNumber(HEALTH.totalDays) },
+        { label: 'Habits', value: fmtNumber(PRODUCTIVITY.habits.length), href: '/me/productivity/' },
+        { label: 'Dailies', value: fmtNumber(PRODUCTIVITY.dailies.length) },
+      ]}
+    />
+  </Section>
+</Site>

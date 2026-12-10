@@ -1,0 +1,22 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import MediaGrid from '../../../components/MediaGrid.astro';
+import { SHELVES, type Shelf, type ShelfList } from '../../../lib/shelves.ts';
+
+export function getStaticPaths() {
+  return SHELVES.flatMap(shelf => shelf.lists.map(list => ({ params: { shelf: shelf.id, list: list.slug }, props: { shelf, list } })));
+}
+const { shelf, list } = Astro.props as { shelf: Shelf; list: ShelfList };
+const items = shelf.feed[list.key];
+---
+
+<Site
+  title={`${list.label} · ${shelf.label}`}
+  description={`${shelf.label}: ${list.label.toLowerCase()}, ${items.length} items from ${shelf.source}.`}
+  path={`/library/${shelf.id}/${list.slug}/`}
+  flag={shelf.flag}
+>
+  <PageIntro title={`${shelf.label}: ${list.label}`} lede={`${items.length} items.`} note={`Source: ${shelf.source}.`} />
+  <MediaGrid items={items} />
+</Site>

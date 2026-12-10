@@ -1,0 +1,51 @@
+---
+// Poster grid for shelves. Covers load lazily from the source CDN; every card has a text title.
+import type { MediaItem } from '../lib/feed-types.ts';
+interface Props {
+  items: MediaItem[];
+  empty?: string;
+  limit?: number;
+}
+const { items, empty = 'Nothing here yet. The next feed refresh will fill this list.', limit } = Astro.props;
+const shown = limit ? items.slice(0, limit) : items;
+---
+
+{
+  shown.length === 0 ? (
+    <p class="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{empty}</p>
+  ) : (
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      {shown.map(item => (
+        <li class="flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10">
+          {item.image ? (
+            <img
+              src={item.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="185"
+              height="278"
+              class="aspect-[2/3] w-full bg-muted object-cover"
+            />
+          ) : (
+            <div aria-hidden="true" class="flex aspect-[2/3] w-full items-center justify-center bg-muted p-3 text-center text-xs text-muted-foreground">
+              No cover
+            </div>
+          )}
+          <div class="grid gap-1 p-3 text-sm">
+            {item.url ? (
+              <a href={item.url} class="font-medium leading-snug hover:underline">
+                {item.title}
+              </a>
+            ) : (
+              <span class="font-medium leading-snug">{item.title}</span>
+            )}
+            {item.subtitle && <span class="text-xs text-muted-foreground">{item.subtitle}</span>}
+            {item.progress && <span class="text-xs text-muted-foreground">Progress {item.progress}</span>}
+            {item.rating !== undefined && <span class="text-xs text-muted-foreground">Rating {item.rating}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

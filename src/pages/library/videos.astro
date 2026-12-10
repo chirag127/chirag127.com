@@ -1,0 +1,21 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import RankList from '../../components/RankList.astro';
+import { VIDEOS, fmtNumber } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Videos" description="YouTube watch stats of Chirag Singhal: total videos, top channels and recent videos." path="/library/videos/" flag="libraryVideos">
+  <PageIntro title="Videos" lede="YouTube watch history, from a Google Takeout export." />
+  <StatGrid stats={[{ label: 'Videos watched', value: fmtNumber(VIDEOS.total) }, { label: 'Top channel', value: VIDEOS.topChannels[0]?.name ?? 'None' }]} />
+  <Section title="Top channels"><RankList rows={VIDEOS.topChannels.map(c => ({ label: c.name, count: c.count }))} unit="videos" /></Section>
+  <Section title="Recently watched">
+    <ul class="grid gap-2 text-sm">
+      {VIDEOS.recent.map(v => (
+        <li><a class="font-medium underline underline-offset-4" href={v.url}>{v.title}</a> <span class="text-muted-foreground">{v.channel}, {v.time}</span></li>
+      ))}
+    </ul>
+  </Section>
+</Site>

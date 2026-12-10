@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CardList from '../../components/CardList.astro';
+import { enabledGroupPages } from '../../data/page-flags.ts';
+
+const blurbs: Record<string, string> = {
+  '/work/career/': 'Roles at Tata Consultancy Services and QRsay.com.',
+  '/work/projects/': 'Featured open-source work with live GitHub data.',
+  '/work/skills/': 'Skills by area, plus languages across my repositories.',
+  '/work/education/': 'B.Tech CSE (rank 1) and JEE Advanced.',
+  '/work/certifications/': 'Anthropic certification and completed courses.',
+  '/work/open-source/': 'Every public repository and npm package.',
+  '/work/blog/': 'Articles on DEV and guides on oriz.in.',
+  '/resume/': 'The full resume, also as a PDF.',
+};
+const items = enabledGroupPages('work')
+  .filter(p => p.path !== '/work/')
+  .map(p => ({ title: p.label, href: p.path, body: blurbs[p.path] ?? '' }));
+---
+
+<Site title="Work" description="Work of Chirag Singhal: career, projects, skills, education, certifications, open source and writing." path="/work/" flag="work">
+  <PageIntro title="Work" lede="Career, projects and proof of work, backend and applied AI first." />
+  <CardList items={items} />
+</Site>

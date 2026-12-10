@@ -1,0 +1,42 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import { Progress } from '@/components/ui/progress';
+import { CODING } from '../../lib/feeds-data.ts';
+const w = CODING.last7 ?? CODING.last30;
+---
+
+<Site title="Coding Activity" description="Coding activity of Chirag Singhal from WakaTime: hours, languages, editors and projects." path="/me/wakatime/" flag="meWakatime">
+  <PageIntro title="Coding activity" lede="Time in the editor, tracked by WakaTime." />
+  <StatGrid
+    stats={[
+      { label: 'Last 7 days', value: CODING.last7?.total || 'No data' },
+      { label: 'Last 30 days', value: CODING.last30?.total || 'No data' },
+      { label: 'Daily average (7 days)', value: CODING.last7?.dailyAverage || 'No data' },
+      { label: 'All time', value: CODING.allTime || 'No data' },
+    ]}
+  />
+  {
+    !w ? (
+      <p class="mt-6 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+        WakaTime sent no data in the last snapshot. The daily refresh fills this page once the WakaTime key works again.
+      </p>
+    ) : (
+      ['languages', 'editors', 'projects'].map(k => (
+        <Section title={k.replace(/^./, c => c.toUpperCase())}>
+          <ul class="grid gap-2">
+            {w[k as 'languages'].map(x => (
+              <li class="grid grid-cols-[10rem_1fr_6rem] items-center gap-3 text-sm">
+                <span>{x.name}</span>
+                <Progress value={x.percent} aria-label={`${x.name}: ${x.percent}%`} />
+                <span class="text-right text-muted-foreground">{x.text}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))
+    )
+  }
+</Site>

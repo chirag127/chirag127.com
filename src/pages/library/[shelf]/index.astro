@@ -1,0 +1,32 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Section from '../../../components/Section.astro';
+import MediaGrid from '../../../components/MediaGrid.astro';
+import StatGrid from '../../../components/StatGrid.astro';
+import { SHELVES, type Shelf } from '../../../lib/shelves.ts';
+import { fmtNumber } from '../../../lib/feeds-data.ts';
+
+export function getStaticPaths() {
+  return SHELVES.map(shelf => ({ params: { shelf: shelf.id }, props: { shelf } }));
+}
+const { shelf } = Astro.props as { shelf: Shelf };
+const f = shelf.feed;
+const stats = [
+  { label: shelf.currentLabel, value: fmtNumber(f.current.length) },
+  { label: 'Completed', value: fmtNumber(f.completed.length) },
+  { label: 'Planned', value: fmtNumber(f.planned.length) },
+  ...Object.entries(f.stats ?? {}).slice(0, 1).map(([k, v]) => ({ label: k.replace(/^./, c => c.toUpperCase()), value: fmtNumber(v) })),
+];
+---
+
+<Site title={shelf.label} description={`${shelf.intro} From ${shelf.source}, on Chirag Singhal's site.`} path={`/library/${shelf.id}/`} flag={shelf.flag}>
+  <PageIntro title={shelf.label} lede={shelf.intro} note={`Source: ${shelf.source}.`} />
+  <StatGrid stats={stats} />
+  <nav aria-label={`${shelf.label} lists`} class="mt-6 flex flex-wrap gap-2">
+    {shelf.lists.map(l => <a class="inline-flex h-8 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-muted" href={`/library/${shelf.id}/${l.slug}/`}>{l.label}</a>)}
+  </nav>
+  <Section title={shelf.currentLabel}>
+    <MediaGrid items={f.current.length > 0 ? f.current : f.completed} limit={18} />
+  </Section>
+</Site>

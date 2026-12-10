@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { PODCASTS, fmtDay } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Podcasts" description="Podcasts Chirag Singhal follows, with their newest episodes." path="/library/podcasts/" flag="libraryPodcasts">
+  <PageIntro title="Podcasts" lede="Shows I follow and their newest episodes." />
+  <ul class="card-grid">
+    {
+      PODCASTS.shows.map(s => (
+        <li>
+          <Card className="h-full">
+            <CardHeader>
+              <div class="flex items-center gap-3">
+                {s.image && <img src={s.image} alt="" loading="lazy" width="56" height="56" class="size-14 rounded-md object-cover" />}
+                <div>
+                  <CardTitle><h2 class="text-base font-medium">{s.link ? <a class="hover:underline" href={s.link}>{s.title}</a> : s.title}</h2></CardTitle>
+                  {s.author && <CardDescription>{s.author}</CardDescription>}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <ul class="grid gap-2 text-sm">
+                {s.episodes.map(e => (
+                  <li>{e.url ? <a class="underline underline-offset-4" href={e.url}>{e.title}</a> : e.title}<span class="block text-xs text-muted-foreground">{fmtDay(e.date)}</span></li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+</Site>

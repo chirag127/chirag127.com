@@ -1,0 +1,26 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { Badge } from '@/components/ui/badge';
+import { JOURNAL, fmtDay } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Journal" description="Journal log of Chirag Singhal: dates, mood, energy and tags from Notion. Notes stay private." path="/me/journal/" flag="meJournal">
+  <PageIntro title="Journal" lede="A public log of journal days. Only the date, title, mood, energy and tags are shown; the notes stay private." />
+  {
+    JOURNAL.entries.length === 0 ? (
+      <p class="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">No journal entries in the last snapshot.</p>
+    ) : (
+      <ol class="grid gap-3">
+        {JOURNAL.entries.map(e => (
+          <li class="rounded-xl border border-border p-4">
+            <p class="text-xs text-muted-foreground"><time datetime={e.date}>{fmtDay(e.date)}</time></p>
+            <h2 class="font-medium">{e.title || 'Untitled'}</h2>
+            <p class="mt-1 text-sm text-muted-foreground">Mood: {e.mood || 'not set'}. Energy: {e.energy || 'not set'}.</p>
+            <ul class="mt-2 flex flex-wrap gap-1.5">{e.tags.map(t => <li><Badge variant="outline">{t}</Badge></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</Site>

@@ -1,0 +1,13 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Section from '../../../components/Section.astro';
+import RankList from '../../../components/RankList.astro';
+import { MUSIC } from '../../../lib/feeds-data.ts';
+---
+
+<Site title="Top Artists" description="Top artists of Chirag Singhal, all time and this month, from ListenBrainz." path="/library/music/top-artists/" flag="libraryMusic">
+  <PageIntro title="Top artists" lede="Ranked by listen count on ListenBrainz." />
+  <Section title="This month"><RankList rows={MUSIC.topArtistsMonth.map(a => ({ label: a.artist, count: a.count }))} /></Section>
+  <Section title="All time"><RankList rows={MUSIC.topArtistsAllTime.map(a => ({ label: a.artist, count: a.count }))} /></Section>
+</Site>

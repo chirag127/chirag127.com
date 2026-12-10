@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { Badge } from '@/components/ui/badge';
+import { GEAR } from '../../data/personal.ts';
+---
+
+<Site title="Gear" description="Hardware and software Chirag Singhal uses every day." path="/me/gear/" flag="meGear">
+  <PageIntro title="Gear" lede="Hardware and software I use daily." />
+  <dl class="grid gap-3 sm:grid-cols-2">
+    {
+      GEAR.map(g => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{g.category}</dt>
+          <dd class="mt-2 flex flex-wrap gap-1.5">{g.items.map(i => <Badge variant="secondary">{i}</Badge>)}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Site>

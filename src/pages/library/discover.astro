@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import MediaGrid from '../../components/MediaGrid.astro';
+import { DISCOVER } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Discover" description="Film and TV discovery rows from TMDB: now playing, trending, top rated and on the air." path="/library/discover/" flag="libraryDiscover">
+  <PageIntro title="Discover" lede="What is new and trending in films and TV." />
+  {DISCOVER.rows.map(r => <Section title={r.title}><MediaGrid items={r.items} limit={12} /></Section>)}
+  <p class="mt-8 text-xs text-muted-foreground">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</Site>

@@ -1,0 +1,58 @@
+{
+  "stats": {
+    "count": 4,
+    "episodes": 211,
+    "minutes": 5027
+  },
+  "current": [
+    {
+      "title": "A Silent Voice",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20954-sYRfE5jQRtSB.jpg",
+      "url": "https://anilist.co/anime/20954",
+      "progress": "0 / 1"
+    },
+    {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
+      "url": "https://anilist.co/anime/101922",
+      "progress": "26 / 26",
+      "rating": 10
+    },
+    {
+      "title": "Boku to Joi no Shinsatsu Nisshi The Animation",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112233-8iayoMmuk2qa.jpg",
+      "url": "https://anilist.co/anime/112233",
+      "progress": "0 / 1"
+    }
+  ],
+  "completed": [
+    {
+      "title": "Hunter x Hunter (2011)",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11061-y5gsT1hoHuHw.png",
+      "url": "https://anilist.co/anime/11061",
+      "progress": "148 / 148",
+      "rating": 10
+    },
+    {
+      "title": "Death Note",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1535-kUgkcrfOrkUM.jpg",
+      "url": "https://anilist.co/anime/1535",
+      "progress": "37 / 37"
+    },
+    {
+      "title": "Shoujo Ramune",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21828-3KDKm3Zu2DyX.jpg",
+      "url": "https://anilist.co/anime/21828",
+      "progress": "4 / ?",
+      "rating": 10
+    }
+  ],
+  "planned": [
+    {
+      "title": "Your Name.",
+      "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21519-SUo3ZQuCbYhJ.png",
+      "url": "https://anilist.co/anime/21519",
+      "progress": "0 / 1"
+    }
+  ]
+}

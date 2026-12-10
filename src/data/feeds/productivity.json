@@ -1,0 +1,108 @@
+{
+  "character": null,
+  "habits": [
+    {
+      "text": "Take a short break",
+      "up": 1,
+      "down": 0
+    },
+    {
+      "text": "Study/Procrastinate",
+      "up": 1,
+      "down": 0
+    },
+    {
+      "text": "Eat Health/Junk Food",
+      "up": 1,
+      "down": 0
+    },
+    {
+      "text": "10 min cardio: + 10 minutes cardio",
+      "up": 0,
+      "down": 0
+    },
+    {
+      "text": "Study a master of the craft: + Practiced a new creative technique",
+      "up": 0,
+      "down": 0
+    },
+    {
+      "text": "10 minutes cleaning",
+      "up": 0,
+      "down": 0
+    },
+    {
+      "text": "Process email",
+      "up": 0,
+      "down": 0
+    }
+  ],
+  "dailies": [
+    {
+      "text": "5 minutes of quiet breathing",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Finish homework",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Floss",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Stretching: Daily workout routine",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Work on creative project",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Wash dishes",
+      "streak": 0,
+      "completed": false
+    },
+    {
+      "text": "Most important task: Worked on today’s most important task",
+      "streak": 0,
+      "completed": false
+    }
+  ],
+  "todos": [
+    {
+      "text": "Engage in a fun activity",
+      "completed": false
+    },
+    {
+      "text": "Finish assignment for class",
+      "completed": false
+    },
+    {
+      "text": "Schedule check-up: Brainstorm a healthy change",
+      "completed": false
+    },
+    {
+      "text": "Set up workout schedule",
+      "completed": false
+    },
+    {
+      "text": "Finish creative project",
+      "completed": false
+    },
+    {
+      "text": "Organize closet: Organize clutter",
+      "completed": false
+    },
+    {
+      "text": "Work project: Complete work project",
+      "completed": false
+    }
+  ],
+  "timeTracking": null
+}

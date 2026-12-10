@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import MediaGrid from '../../components/MediaGrid.astro';
+import { ANIME, BOOKS, MOVIES, MUSIC, fmtDay } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Activity" description="The latest activity of Chirag Singhal across music, films, anime and books." path="/library/activity/" flag="libraryActivity">
+  <PageIntro title="Activity" lede="The latest across every shelf." />
+  <Section title="Listening">
+    <ul class="grid gap-1.5 text-sm">
+      {MUSIC.recent.slice(0, 10).map(l => <li><span class="font-medium">{l.track}</span> by {l.artist} <span class="text-xs text-muted-foreground">{fmtDay(l.at)}</span></li>)}
+    </ul>
+  </Section>
+  <Section title="Watching"><MediaGrid items={[...MOVIES.completed.slice(0, 6), ...ANIME.current.slice(0, 6)]} /></Section>
+  <Section title="Reading"><MediaGrid items={[...BOOKS.current, ...BOOKS.completed].slice(0, 6)} /></Section>
+</Site>

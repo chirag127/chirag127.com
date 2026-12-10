@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { SKILL_GROUPS } from '../../data/profile.ts';
+import { BUILD_DATE, getRepos } from '../../lib/data.ts';
+import { languageCounts } from '../../lib/github.ts';
+
+const langs = languageCounts(await getRepos(), 12);
+const max = Math.max(1, ...langs.map(l => l.count));
+---
+
+<Site title="Skills" description="Skills of Chirag Singhal: Python, TypeScript, Go, backend services, RAG and LLM tooling, SAP CPQ, data and DevOps." path="/work/skills/" flag="workSkills">
+  <PageIntro title="Skills" lede="What I use day to day, grouped by area." />
+  <div class="grid gap-4 md:grid-cols-2">
+    {
+      SKILL_GROUPS.map(g => (
+        <section class="min-w-0 rounded-xl border border-border p-4" aria-label={g.title}>
+          <h2 class="font-semibold">{g.title}</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {g.items.map(i => (
+              <li class="max-w-full">
+                <Badge variant="outline" className="h-auto max-w-full whitespace-normal text-left">
+                  {i}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+  <Section title="Languages across my repositories" description={`Primary language of each non-fork repository, read from GitHub on ${BUILD_DATE}.`}>
+    <ul class="grid gap-3">
+      {langs.map(l => (
+        <li class="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-sm">
+          <span>{l.language}</span>
+          <Progress value={(l.count / max) * 100} aria-label={`${l.language}: ${l.count} repositories`} />
+          <span class="text-right tabular-nums">{l.count}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Site>

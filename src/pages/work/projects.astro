@@ -1,0 +1,48 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { FEATURED, SITE } from '../../data/profile.ts';
+import { BUILD_DATE, getRepos } from '../../lib/data.ts';
+import { mergeFeatured, moreRepos } from '../../lib/github.ts';
+
+const repos = await getRepos();
+const featured = mergeFeatured(FEATURED, repos);
+const rest = moreRepos(repos, FEATURED, SITE.githubUser).slice(0, 60);
+const own = repos.filter(r => !r.fork);
+const totalStars = own.reduce((n, r) => n + r.stars, 0);
+const tracks = ['Applied AI', 'Backend', 'Platform', 'Product'] as const;
+---
+
+<Site title="Projects" description="Open-source projects by Chirag Singhal: RAG services, MCP servers, Go microservices, agent plugins and web tools. Live data from GitHub." path="/work/projects/" flag="workProjects">
+  <PageIntro
+    title="Projects"
+    lede="Open-source work, applied AI and backend first."
+    note={`${own.length} public repositories with ${totalStars} stars in total, read from GitHub on ${BUILD_DATE}.`}
+  />
+  {
+    tracks.map(t => {
+      const items = featured.filter(p => p.track === t);
+      return (
+        items.length > 0 && (
+          <Section title={t}>
+            <ul class="card-grid">{items.map(p => <li><ProjectCard project={p} /></li>)}</ul>
+          </Section>
+        )
+      );
+    })
+  }
+  <Section title="More public repositories" description="Active repositories that are not forks, sorted by stars, then by the latest push.">
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {rest.map(r => (
+        <li class="rounded-xl border border-border p-4">
+          <a class="font-medium underline underline-offset-4" href={r.url}>{r.name}</a>
+          <span class="ml-2 text-xs text-muted-foreground">{[r.language, r.stars > 0 ? `${r.stars} stars` : null].filter(Boolean).join(', ')}</span>
+          <p class="mt-1 text-sm text-muted-foreground">{r.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4"><a class="font-medium underline underline-offset-4" href={`${SITE.github}?tab=repositories`}>All repositories on GitHub</a></p>
+  </Section>
+</Site>

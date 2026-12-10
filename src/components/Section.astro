@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const id = Astro.props.id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<section aria-labelledby={id} class="mt-10 first:mt-0">
+  <h2 id={id} class="text-xl font-semibold tracking-tight">{title}</h2>
+  {description && <p class="mt-1 text-sm text-muted-foreground">{description}</p>}
+  <div class="mt-4">
+    <slot />
+  </div>
+</section>

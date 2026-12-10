@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import MediaGrid from '../../components/MediaGrid.astro';
+import { GAMES } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Gaming" description="Video games Chirag Singhal plays and has played." path="/library/gaming/" flag="libraryGaming">
+  <PageIntro title="Gaming" lede="Games I play and have played." />
+  <MediaGrid items={GAMES.items} empty="No games on the shelf yet. Steam and IGDB keys are not configured, so this list is kept by hand." />
+</Site>

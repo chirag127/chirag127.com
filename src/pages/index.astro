@@ -1,62 +1,101 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { FEATURED, HIGHLIGHTS, MAILTO, SITE, ROLES } from '../data/profile.ts';
+import Section from '../components/Section.astro';
+import StatGrid from '../components/StatGrid.astro';
+import CardList from '../components/CardList.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { FEATURED, HIGHLIGHTS, MAILTO, ROLES, SITE } from '../data/profile.ts';
 import { BUILD_DATE, getRepos } from '../lib/data.ts';
 import { mergeFeatured } from '../lib/github.ts';
 import { personSchema, profilePageSchema } from '../lib/jsonld.ts';
+import { ANIME, BOOKS, MUSIC, fmtNumber } from '../lib/feeds-data.ts';
+import { navGroups } from '../lib/nav.ts';
 
 const repos = await getRepos();
-const featured = mergeFeatured(FEATURED, repos).slice(0, 4);
-const publicRepos = repos.filter((r) => !r.fork).length;
-const description = 'Chirag Singhal is a backend and applied AI engineer in India: APIs, event pipelines, RAG and agent tooling, with SAP CPQ and Lead-to-Cash experience.';
+const featured = mergeFeatured(FEATURED, repos).slice(0, 6);
+const own = repos.filter(r => !r.fork);
+const stars = own.reduce((n, r) => n + r.stars, 0);
+const nowPlaying = MUSIC.recent[0];
+const description =
+  'Chirag Singhal is a backend and applied AI engineer in India: APIs, event pipelines, RAG and agent tooling, with SAP CPQ and Lead-to-Cash experience.';
+const hubs = navGroups().map(g => ({
+  title: g.label,
+  href: g.href,
+  body: g.items.map(i => i.label).slice(0, 6).join(', '),
+}));
 ---
-<Base title="Home" description={description} path="/" schema={[personSchema(), profilePageSchema('/', `${SITE.name}, ${SITE.role}`, BUILD_DATE)]}>
-  <section class="hero" aria-labelledby="intro">
+
+<Site title="Home" description={description} path="/" schema={[personSchema(), profilePageSchema('/', `${SITE.name}, ${SITE.role}`, BUILD_DATE)]}>
+  <section class="grid items-center gap-8 py-6 md:grid-cols-[1fr_auto]" aria-labelledby="intro">
     <div>
-      <h1 id="intro">{SITE.name}</h1>
-      <p class="lede">Backend and applied AI engineer.</p>
-      <p>
-        I build APIs, event-driven pipelines, retrieval (RAG) systems and tools for AI agents. I am a
-        {' '}{ROLES[0].title} at {ROLES[0].org}, where I work on SAP CPQ and Lead-to-Cash.
+      <p class="text-sm font-medium text-muted-foreground">{ROLES[0].title} at {ROLES[0].org}</p>
+      <h1 id="intro" class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{SITE.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted-foreground">
+        Backend and applied AI engineer. I build APIs, event-driven pipelines, retrieval (RAG) systems and tools for AI agents,
+        and I work on SAP CPQ and Lead-to-Cash.
       </p>
-      <p>Open to backend and applied AI engineering roles.</p>
-      <p class="cluster">
-        <a class="btn" href="/resume/">Read my resume</a>
-        <a class="btn btn--secondary" href="/projects/">See projects</a>
-        <a class="btn btn--secondary" href={MAILTO}>Email me</a>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a class={buttonVariants({ size: 'lg' })} href="/resume/">Read my resume</a>
+        <a class={buttonVariants({ variant: 'outline', size: 'lg' })} href="/work/projects/">See projects</a>
+        <a class={buttonVariants({ variant: 'outline', size: 'lg' })} href="/me/twin/">Ask my digital twin</a>
+        <a class={buttonVariants({ variant: 'ghost', size: 'lg' })} href={MAILTO}>Email me</a>
+      </div>
+    </div>
+    <img class="size-32 rounded-full ring-1 ring-border md:size-40" src={SITE.avatar} alt="Photo of Chirag Singhal" width="160" height="160" />
+  </section>
+
+  <Section title="At a glance">
+    <StatGrid
+      stats={[
+        { label: 'Public repositories', value: fmtNumber(own.length), href: '/work/open-source/' },
+        { label: 'GitHub stars', value: fmtNumber(stars), href: '/work/projects/' },
+        { label: 'Artists listened to', value: fmtNumber(MUSIC.topArtistsAllTime.length), href: '/library/music/top-artists/' },
+        { label: 'Books and anime tracked', value: fmtNumber(BOOKS.completed.length + ANIME.completed.length + ANIME.current.length), href: '/library/' },
+      ]}
+    />
+    {nowPlaying && (
+      <p class="mt-3 text-sm text-muted-foreground">
+        Last listened: <span class="font-medium text-foreground">{nowPlaying.track}</span> by {nowPlaying.artist}.
+        <a class="underline underline-offset-4" href="/me/now/">What I am up to now</a>
       </p>
-    </div>
-    <img class="avatar" src={SITE.avatar} alt="Photo of Chirag Singhal" width="160" height="160" />
-  </section>
+    )}
+  </Section>
 
-  <section aria-labelledby="what">
-    <h2 id="what">What I do</h2>
-    <div class="card-grid">
-      {HIGHLIGHTS.map((h) => (
-        <div class="card">
-          <h3 class="card-title">{h.title}</h3>
-          <p>{h.text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <Section title="What I do">
+    <CardList items={HIGHLIGHTS.map(h => ({ title: h.title, body: h.text }))} />
+  </Section>
 
-  <section aria-labelledby="selected">
-    <h2 id="selected">Selected projects</h2>
-    <div class="card-grid">
-      {featured.map((p) => <ProjectCard project={p} />)}
-    </div>
-    <p><a href="/projects/">All projects, including {publicRepos} public repositories</a></p>
-  </section>
+  <Section title="Selected projects" description={`Stars read from GitHub on ${BUILD_DATE}.`}>
+    <ul class="card-grid">{featured.map(p => <li><ProjectCard project={p} /></li>)}</ul>
+    <p class="mt-4"><a class="font-medium underline underline-offset-4" href="/work/projects/">All projects</a></p>
+  </Section>
 
-  <section aria-labelledby="facts">
-    <h2 id="facts">In short</h2>
-    <ul>
-      <li>3+ years of software work since July 2023: backend, full stack and applied AI.</li>
-      <li>Built a hybrid-RAG search system over 100+ onboarding videos and 40+ decks at work.</li>
-      <li>Open-source MCP servers and agent plugins used with AI coding agents.</li>
-      <li>B.Tech in Computer Science, rank 1 in the branch. JEE Advanced 2020 AIR 11870.</li>
-    </ul>
-  </section>
-</Base>
+  <Section title="Explore the site">
+    <CardList items={hubs} />
+  </Section>
+
+  <Section title="Your pinned pages" description="Pins are saved in this browser. Sign in on the Account page to sync them.">
+    <ul data-pins class="flex flex-wrap gap-2 text-sm"><li class="text-muted-foreground">No pins yet. Use "Pin page" on any page.</li></ul>
+  </Section>
+</Site>
+
+<script>
+  const list = document.querySelector('[data-pins]');
+  try {
+    const pins = JSON.parse(localStorage.getItem('c127:pins') ?? '[]') as { path: string; title: string }[];
+    if (list && Array.isArray(pins) && pins.length > 0) {
+      list.replaceChildren(
+        ...pins.map(p => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = p.path.startsWith('/') ? p.path : '/';
+          a.textContent = p.title;
+          a.className = 'inline-flex h-8 items-center rounded-md border border-border px-3 hover:bg-muted';
+          li.append(a);
+          return li;
+        }),
+      );
+    }
+  } catch {}
+</script>

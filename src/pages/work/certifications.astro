@@ -1,0 +1,42 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { CERTIFICATIONS, COURSES } from '../../data/profile.ts';
+const total = COURSES.reduce((n, g) => n + g.courses.length, 0);
+---
+
+<Site title="Certifications" description="Certifications of Chirag Singhal: Claude Certified Associate (Anthropic) and completed professional development courses." path="/work/certifications/" flag="workCertifications">
+  <PageIntro title="Certifications" lede={`${CERTIFICATIONS.length} credential and ${total} completed courses. Each entry names its issuer.`} />
+  {
+    CERTIFICATIONS.map(c => (
+      <Card className="max-w-2xl">
+        <CardHeader>
+          <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Certified · {c.year}</p>
+          <CardTitle><h2 class="text-lg font-semibold">{c.title}</h2></CardTitle>
+          <CardDescription>{c.issuer}. {c.note}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul class="flex flex-wrap gap-1.5">{c.skills.map(s => <li><Badge variant="secondary">{s}</Badge></li>)}</ul>
+          <a class="text-sm font-medium underline underline-offset-4" href={c.url}>Issuer site</a>
+        </CardContent>
+      </Card>
+    ))
+  }
+  <Section title="Professional development" description={`${total} courses completed through Udemy Business, provided by the employer.`}>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {COURSES.map(g => (
+        <section class="rounded-xl border border-border p-4" aria-label={g.group}>
+          <h3 class="font-semibold">{g.group} <span class="text-sm font-normal text-muted-foreground">({g.courses.length})</span></h3>
+          <ul class="mt-2 grid gap-2 text-sm">
+            {g.courses.map(([name, author]) => (
+              <li>{name}<span class="block text-xs text-muted-foreground">{author}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </Section>
+</Site>

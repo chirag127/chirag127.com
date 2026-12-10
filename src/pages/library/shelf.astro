@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import MediaGrid from '../../components/MediaGrid.astro';
+import { ANIME, BOOKS, MANGA } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Poster Shelf" description="A wall of covers: every book, anime and manga Chirag Singhal has finished." path="/library/shelf/" flag="libraryShelf">
+  <PageIntro title="Poster shelf" lede="Everything finished, books, anime and manga." />
+  <Section title="Books"><MediaGrid items={BOOKS.completed} /></Section>
+  <Section title="Anime"><MediaGrid items={ANIME.completed} /></Section>
+  <Section title="Manga"><MediaGrid items={MANGA.completed} /></Section>
+</Site>

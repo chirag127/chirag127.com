@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import CardList from '../../components/CardList.astro';
+import { STORY } from '../../data/personal.ts';
+---
+
+<Site title="Story" description="How the chirag127 and oriz family of projects came to exist, and how it is built to last." path="/me/story/" flag="meStory">
+  <PageIntro title="Story and long game" lede="How the chirag127 and oriz family came to exist, and how it survives." />
+  <Section title="Origin story"><CardList items={STORY.origin} /></Section>
+  <Section title="The long game" description="How the archive survives without me maintaining it."><CardList items={STORY.longGame} /></Section>
+  <Section title="Open questions" description="Things I do not know the answer to yet."><CardList items={STORY.openQuestions} /></Section>
+</Site>

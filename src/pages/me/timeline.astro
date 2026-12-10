@@ -1,0 +1,35 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { ACHIEVEMENTS, TIMELINE } from '../../data/personal.ts';
+---
+
+<Site title="Timeline" description="Timeline of Chirag Singhal: education, roles and public milestones." path="/me/timeline/" flag="meTimeline">
+  <PageIntro title="Timeline" lede="Milestones, roles and public output." />
+  <ol class="grid gap-6 border-l border-border pl-6">
+    {
+      TIMELINE.map(era => (
+        <li>
+          <h2 class="text-lg font-semibold">{era.range}</h2>
+          <ul class="mt-2 grid gap-1.5 text-sm">
+            {era.items.map(([when, what]) => (
+              <li>{when && <span class="mr-2 font-medium">{when}</span>}{what}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="mt-4 text-sm"><a class="underline underline-offset-4" href="/work/career/">Full detail on the career page</a></p>
+  <Section title="Public record">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {Object.entries(ACHIEVEMENTS).map(([group, items]) => (
+        <section class="rounded-xl border border-border p-4" aria-label={group}>
+          <h3 class="font-semibold">{group}</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">{items.map(i => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </Section>
+</Site>

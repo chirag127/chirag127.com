@@ -1,0 +1,36 @@
+---
+// Grid of title + body cards (values, principles, goals) or link cards (hubs).
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+interface Props {
+  items: readonly { title: string; body?: string; href?: string; kicker?: string }[];
+  headingLevel?: 'h2' | 'h3';
+}
+const { items, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+
+<ul class="card-grid">
+  {
+    items.map(i => (
+      <li>
+        <Card className="h-full">
+          <CardHeader>
+            {i.kicker && <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{i.kicker}</p>}
+            <CardTitle>
+              <H class="text-base font-medium">
+                {i.href ? (
+                  <a class="hover:underline" href={i.href}>
+                    {i.title}
+                  </a>
+                ) : (
+                  i.title
+                )}
+              </H>
+            </CardTitle>
+            {i.body && <CardDescription>{i.body}</CardDescription>}
+          </CardHeader>
+        </Card>
+      </li>
+    ))
+  }
+</ul>

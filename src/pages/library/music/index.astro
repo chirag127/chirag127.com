@@ -1,0 +1,31 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Section from '../../../components/Section.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { MUSIC, fmtDay } from '../../../lib/feeds-data.ts';
+---
+
+<Site title="Music" description="Recent listens of Chirag Singhal from ListenBrainz, with top artists, top tracks and stats." path="/library/music/" flag="libraryMusic">
+  <PageIntro title="Music" lede="Recent listens, scrobbled to ListenBrainz." />
+  <nav aria-label="Music pages" class="mb-6 flex flex-wrap gap-2">
+    <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href="/library/music/top-artists/">Top artists</a>
+    <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href="/library/music/top-tracks/">Top tracks</a>
+    <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href="/library/music/stats/">Stats</a>
+  </nav>
+  <Section title="Recent listens">
+    {MUSIC.recent.length === 0 ? (
+      <p class="text-sm text-muted-foreground">No listens in the last snapshot.</p>
+    ) : (
+      <ol class="divide-y divide-border rounded-xl border border-border">
+        {MUSIC.recent.map(l => (
+          <li class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-2.5 text-sm">
+            <span><span class="font-medium">{l.track}</span> <span class="text-muted-foreground">by {l.artist}</span></span>
+            <span class="text-xs text-muted-foreground">{fmtDay(l.at)}</span>
+          </li>
+        ))}
+      </ol>
+    )}
+  </Section>
+  <p class="mt-6 text-xs text-muted-foreground">Data from <a class="underline" href="https://listenbrainz.org/">ListenBrainz</a> (MetaBrainz Foundation).</p>
+</Site>

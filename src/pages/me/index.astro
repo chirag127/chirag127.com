@@ -1,0 +1,38 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import CardList from '../../components/CardList.astro';
+import { Badge } from '@/components/ui/badge';
+import { EDUCATION, ROLES, SITE, SUMMARY } from '../../data/profile.ts';
+import { INTERESTS } from '../../data/personal.ts';
+import { enabledGroupPages } from '../../data/page-flags.ts';
+import { BUILD_DATE } from '../../lib/data.ts';
+import { personSchema, profilePageSchema } from '../../lib/jsonld.ts';
+const pages = enabledGroupPages('me').filter(p => p.path !== '/me/');
+---
+
+<Site
+  title="About"
+  description="About Chirag Singhal: background, education, interests and how he works."
+  path="/me/"
+  flag="me"
+  schema={[personSchema(), profilePageSchema('/me/', `About ${SITE.name}`, BUILD_DATE)]}
+>
+  <PageIntro title="About me" lede={`${ROLES[0].title} at ${ROLES[0].org}. I also ship open-source tools and apps at oriz.in.`} />
+  <p class="max-w-3xl">{SUMMARY}</p>
+  <p class="mt-3 max-w-3xl">
+    My path runs from QRsay.com, where I built order pipelines and payments, to enterprise quoting at scale. Pricing, approvals and
+    order flows taught me to respect business rules. AI work taught me to measure: every retrieval system I build ships with an
+    evaluation set.
+  </p>
+  <Section title="Education">
+    <CardList items={EDUCATION.map(e => ({ kicker: e.years, title: e.title, body: e.note }))} />
+  </Section>
+  <Section title="Interests">
+    <ul class="flex flex-wrap gap-1.5">{INTERESTS.map(i => <li><Badge variant="secondary">{i}</Badge></li>)}</ul>
+  </Section>
+  <Section title="More about me">
+    <CardList items={pages.map(p => ({ title: p.label, href: p.path }))} />
+  </Section>
+</Site>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  rows: { label: string; count: number }[];
+  unit?: string;
+}
+const { rows, unit = 'listens' } = Astro.props;
+const max = Math.max(1, ...rows.map(r => r.count));
+---
+
+{
+  rows.length === 0 ? (
+    <p class="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">Nothing in the last snapshot.</p>
+  ) : (
+    <ol class="grid gap-2">
+      {rows.map((r, i) => (
+        <li class="grid grid-cols-[2rem_1fr_auto] items-center gap-3 text-sm">
+          <span class="text-right text-muted-foreground tabular-nums">{i + 1}</span>
+          <span class="relative overflow-hidden rounded-md bg-muted px-3 py-1.5">
+            <span aria-hidden="true" class="absolute inset-y-0 left-0 bg-primary/10" style={`width:${(r.count / max) * 100}%`} />
+            <span class="relative font-medium">{r.label}</span>
+          </span>
+          <span class="tabular-nums text-muted-foreground">{r.count} {unit}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}

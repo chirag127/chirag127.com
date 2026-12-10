@@ -1,0 +1,42 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { CPQ_COMPETENCIES, ROLES } from '../../data/profile.ts';
+---
+
+<Site title="Career" description="Career of Chirag Singhal: Software Engineer at Tata Consultancy Services on SAP CPQ and Lead-to-Cash, and full-stack developer at QRsay.com." path="/work/career/" flag="workCareer">
+  <PageIntro title="Career" lede="3+ years of software work since July 2023: backend, full stack and applied AI." />
+  <ol class="grid gap-4">
+    {
+      ROLES.map(r => (
+        <li>
+          <Card>
+            <CardHeader>
+              <CardTitle><h2 class="text-lg font-semibold">{r.title}, {r.org}</h2></CardTitle>
+              <CardDescription>
+                <time datetime={r.startIso}>{r.start}</time> to {r.endIso ? <time datetime={r.endIso}>{r.end}</time> : r.end}. {r.mode}.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul class="list-disc space-y-1.5 pl-5">{r.points.map(p => <li>{p}</li>)}</ul>
+              <ul class="flex flex-wrap gap-1.5" aria-label="Stack">{r.stack.map(s => <li><Badge variant="secondary">{s}</Badge></li>)}</ul>
+            </CardContent>
+          </Card>
+        </li>
+      ))
+    }
+  </ol>
+  <Section title="SAP CPQ and Lead-to-Cash competencies">
+    <dl class="grid gap-3 sm:grid-cols-2">
+      {CPQ_COMPETENCIES.map(c => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="font-medium">{c.area}</dt>
+          <dd class="mt-1 text-sm text-muted-foreground">{c.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+</Site>

@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import { HEALTH, fmtNumber } from '../../lib/feeds-data.ts';
+const max = Math.max(1, ...HEALTH.last30.map(d => d.steps));
+---
+
+<Site title="Health" description="Daily step counts of Chirag Singhal from Google Fit: 7-day and 30-day trends and totals." path="/me/health/" flag="meHealth">
+  <PageIntro
+    title="Health"
+    lede="Daily steps from Google Fit."
+    note={HEALTH.range ? `Tracked from ${HEALTH.range.start} to ${HEALTH.range.end}. Only steps and distance are published.` : undefined}
+  />
+  <StatGrid
+    stats={[
+      { label: 'Days tracked', value: fmtNumber(HEALTH.totalDays) },
+      { label: 'Average steps, all time', value: fmtNumber(HEALTH.avgStepsAllTime) },
+      { label: 'Average steps, 30 days', value: fmtNumber(HEALTH.avgSteps30d) },
+      { label: 'Total distance', value: `${fmtNumber(HEALTH.totalDistanceKm)} km` },
+    ]}
+  />
+  <Section title="Last 30 days">
+    <ol class="flex h-40 items-end gap-1" aria-label="Steps per day, last 30 days">
+      {HEALTH.last30.map(d => (
+        <li class="flex-1 rounded-t bg-primary/70" style={`height:${Math.max(2, (d.steps / max) * 100)}%`} title={`${d.date}: ${d.steps} steps`}>
+          <span class="sr-only">{d.date}: {d.steps} steps</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section title="Last 7 days">
+    <ul class="grid gap-1 text-sm">{HEALTH.last7.map(d => <li><span class="mr-3 tabular-nums">{d.date}</span>{fmtNumber(d.steps)} steps</li>)}</ul>
+  </Section>
+</Site>

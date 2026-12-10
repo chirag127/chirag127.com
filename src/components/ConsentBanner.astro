@@ -1,0 +1,53 @@
+---
+// Consent for GA4 and Microsoft Clarity. Renders only when one of them is configured.
+// Cloudflare Web Analytics is cookieless and needs no consent (loaded in Site.astro).
+const gaId = (import.meta.env.PUBLIC_GA_ID as string | undefined)?.trim() ?? '';
+const clarityId = (import.meta.env.PUBLIC_CLARITY_ID as string | undefined)?.trim() ?? '';
+const active = Boolean(gaId || clarityId);
+---
+
+{
+  active && (
+    <div
+      data-consent
+      data-ga={gaId}
+      data-clarity={clarityId}
+      hidden
+      role="region"
+      aria-label="Cookie choices"
+      class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-border bg-card p-4 text-sm shadow-lg"
+    >
+      <p>
+        May this site use Google Analytics and Microsoft Clarity to see which pages help? Nothing loads until you say
+        yes.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-consent-yes class="h-9 rounded-md bg-primary px-3 font-medium text-primary-foreground">
+          Allow analytics
+        </button>
+        <button type="button" data-consent-no class="h-9 rounded-md border border-border px-3 font-medium">
+          No thanks
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { applyConsentToAnalytics, createConsentChoice, hasGlobalPrivacyControl, readConsent, writeConsent } from '../lib/consent.ts';
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  if (box) {
+    const config = { gaId: box.dataset.ga || undefined, clarityId: box.dataset.clarity || undefined };
+    const saved = readConsent();
+    if (saved) applyConsentToAnalytics(saved, config);
+    else if (!hasGlobalPrivacyControl()) box.hidden = false;
+    const choose = (yes: boolean) => {
+      const choice = createConsentChoice({ analytics: yes, behaviour: yes });
+      writeConsent(choice);
+      applyConsentToAnalytics(choice, config);
+      box.hidden = true;
+    };
+    box.querySelector('[data-consent-yes]')?.addEventListener('click', () => choose(true));
+    box.querySelector('[data-consent-no]')?.addEventListener('click', () => choose(false));
+  }
+</script>

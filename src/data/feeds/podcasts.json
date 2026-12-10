@@ -1,0 +1,142 @@
+{
+  "shows": [
+    {
+      "title": "Lex Fridman Podcast",
+      "author": "Lex Fridman",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ea/42/d7/ea42d7b1-8d4e-dd97-da5d-c508756550ca/mza_16782152345430036863.jpg/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/lex-fridman-podcast/id1434243584?uo=4",
+      "episodes": [
+        {
+          "title": "#506 – Threat of Superintelligent AI and the Future of Human Civilization",
+          "date": "2026-12-01T22:43:29.000Z",
+          "url": "https://lexfridman.com/daniel-kokotajlo/?utm_source=rss&utm_medium=rss&utm_campaign=daniel-kokotajlo"
+        },
+        {
+          "title": "#505 – GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami &#038; Money",
+          "date": "2026-11-19T04:37:34.000Z",
+          "url": "https://lexfridman.com/larry-lawton/?utm_source=rss&utm_medium=rss&utm_campaign=larry-lawton"
+        },
+        {
+          "title": "#504 – Russia-Ukraine War: Putin, Zelenskyy, Drones and the Future of Warfare",
+          "date": "2026-11-10T23:52:44.000Z",
+          "url": "https://lexfridman.com/ukraine-war-preston-stewart-michael-kofman/?utm_source=rss&utm_medium=rss&utm_campaign=ukraine-war-preston-stewart-michael-kofman"
+        }
+      ]
+    },
+    {
+      "title": "Huberman Lab",
+      "author": "Scicomm Media",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9a/d3/19/9ad31912-0b5a-a16e-2d7c-9fd074698b9c/mza_8994222203629500925.jpg/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/huberman-lab/id1545953110?uo=4",
+      "episodes": [
+        {
+          "title": "Master Focus, Learning and Creativity | Dr. Vinod Menon",
+          "date": "2026-12-07T09:00:00.000Z",
+          "url": "https://www.hubermanlab.com/episode/master-focus-learning-and-creativity-vinod-menon"
+        },
+        {
+          "title": "Essentials: How to Build Physical Fitness & Endurance | Dr. Andy Galpin",
+          "date": "2026-12-03T09:00:00.000Z",
+          "url": "https://www.hubermanlab.com/episode/essentials-how-to-build-physical-fitness-and-endurance-andy-galpin"
+        },
+        {
+          "title": "Male and Female Differences in Memory | Dr. Larry Cahill",
+          "date": "2026-11-30T09:00:00.000Z",
+          "url": "https://www.hubermanlab.com/episode/male-and-female-differences-in-memory-dr-larry-cahill"
+        }
+      ]
+    },
+    {
+      "title": "The Tim Ferriss Show",
+      "author": "Tim Ferriss: Bestselling Author, Human Guinea Pig",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/18/39/b4/1839b420-7aff-c501-5d0d-af2842fba013/mza_6255154260686997849.jpeg/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/the-tim-ferriss-show/id863897795?uo=4",
+      "episodes": [
+        {
+          "title": "#892: Jason Fried — The Case Against Planning, Gliding and Not Grinding, 21 Days Without Complaining, and How to Escape the Connoisseur Trap",
+          "date": "2026-12-03T19:00:00.000Z",
+          "url": "https://rss.art19.com/episodes/23b6e76c-33bc-45d6-b351-602d303429a2.mp3?rss_browser=BAhJIglub2RlBjoGRVQ%3D--b4c2ce09c7f15789c6d18d17f62b2782e08eb434"
+        },
+        {
+          "title": "#891: Zen Master Henry Shukman on Love and Grief, Jhana 101, Ambition, and Poetry as a Shortcut",
+          "date": "2026-11-25T23:30:00.000Z",
+          "url": "https://rss.art19.com/episodes/998ca052-7244-44c4-8eb7-5bc635667572.mp3?rss_browser=BAhJIglub2RlBjoGRVQ%3D--b4c2ce09c7f15789c6d18d17f62b2782e08eb434"
+        },
+        {
+          "title": "#890: Timeless Principles for Fast-Changing Times — Asymmetric Bets, Effectiveness Over Efficiency, Identity Diversification, and The Books I Keep Rereading",
+          "date": "2026-11-20T17:00:00.000Z",
+          "url": "https://rss.art19.com/episodes/3cdeb162-b02e-40c3-b316-2889180d8294.mp3?rss_browser=BAhJIglub2RlBjoGRVQ%3D--b4c2ce09c7f15789c6d18d17f62b2782e08eb434"
+        }
+      ]
+    },
+    {
+      "title": "Darknet Diaries",
+      "author": "Jack Rhysider",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/3a/80/a7/3a80a7db-5620-f77b-9935-016e61cc2fbc/mza_9399859904175514567.jpg/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/darknet-diaries/id1296350485?uo=4",
+      "episodes": [
+        {
+          "title": "183: S1REN",
+          "date": "2026-12-01T08:00:00.000Z",
+          "url": "https://darknetdiaries.com/episode/183/"
+        },
+        {
+          "title": "182: Blackshades",
+          "date": "2026-11-03T08:00:00.000Z",
+          "url": "https://darknetdiaries.com/episode/182/"
+        },
+        {
+          "title": "181: Ricky",
+          "date": "2026-10-20T07:00:00.000Z",
+          "url": "https://darknetdiaries.com/episode/181/"
+        }
+      ]
+    },
+    {
+      "title": "Software Engineering Daily",
+      "author": "Software Engineering Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/a1/dd/36a1dd7e-52ed-78f7-e13f-4261a65cfc58/mza_12039623462681143710.png/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/software-engineering-daily/id1019576853?uo=4",
+      "episodes": [
+        {
+          "title": "Iroh and Rethinking the Networking Stack",
+          "date": "2026-12-08T10:00:00.000Z",
+          "url": "https://softwareengineeringdaily.com/podcasts/iroh-and-rethinking-the-networking-stack/"
+        },
+        {
+          "title": "Mobile App Security in the Age of AI Attacks",
+          "date": "2026-12-03T10:00:00.000Z",
+          "url": "https://softwareengineeringdaily.com/podcasts/mobile-app-security-in-the-age-of-ai-attacks/"
+        },
+        {
+          "title": "Uber’s Approach to Running a Software Factory",
+          "date": "2026-12-01T10:00:00.000Z",
+          "url": "https://softwareengineeringdaily.com/podcasts/ubers-approach-to-running-a-software-factory/"
+        }
+      ]
+    },
+    {
+      "title": "The Changelog: Software Development, Open Source",
+      "author": "Changelog Media",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/b5/b1/43/b5b14333-7cbe-123d-c444-0204e5d08102/mza_311421542997449775.png/600x600bb.jpg",
+      "link": "https://podcasts.apple.com/us/podcast/the-changelog-software-development-open-source/id341623264?uo=4",
+      "episodes": [
+        {
+          "title": "My wife made me build this (Interview)",
+          "date": "2026-12-03T20:00:00.000Z",
+          "url": "https://changelog.com/podcast/694"
+        },
+        {
+          "title": "Warp bets on the software factory (Interview)",
+          "date": "2026-11-24T20:00:00.000Z",
+          "url": "https://changelog.com/podcast/693"
+        },
+        {
+          "title": "A seminal moment in computing (Interview)",
+          "date": "2026-11-20T20:00:00.000Z",
+          "url": "https://changelog.com/podcast/692"
+        }
+      ]
+    }
+  ]
+}

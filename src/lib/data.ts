@@ -23,7 +23,13 @@ async function getText(url: string): Promise<string> {
 }
 
 export function getOrizPosts(): Promise<Post[]> {
-  oriz ??= getText('https://oriz.in/rss.xml').then(parseRss);
+  // Optional: the oriz.in hub feed may be empty or down (api-audit 2026-12-09); the page then shows DEV only.
+  oriz ??= getText('https://oriz.in/rss.xml')
+    .then(parseRss)
+    .catch((err: unknown) => {
+      console.warn(`oriz.in feed skipped: ${err instanceof Error ? err.message : String(err)}`);
+      return [];
+    });
   return oriz;
 }
 
@@ -40,7 +46,7 @@ let npm: Promise<NpmPackage[]> | undefined;
 export function getNpmPackages(): Promise<NpmPackage[]> {
   // Packages tied to private data (see tests/unit/privacy.test.ts) are never listed.
   npm ??= fetchNpmPackages(SITE.githubUser).then(list =>
-    list.filter(p => !/networth|habitica|gmail-|fit-daily|notion-journal/i.test(p.name)),
+    list.filter(p => !/networth|gmail-|maps-places/i.test(p.name)),
   );
   return npm;
 }

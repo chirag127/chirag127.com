@@ -1,0 +1,447 @@
+{
+  "total": 25821,
+  "topChannels": [
+    {
+      "name": "TroyeSivanVEVO",
+      "count": 993
+    },
+    {
+      "name": "StudyIQ IAS",
+      "count": 930
+    },
+    {
+      "name": "Lauv",
+      "count": 643
+    },
+    {
+      "name": "ShawnMendesVEVO",
+      "count": 613
+    },
+    {
+      "name": "Shawn Mendes - Topic",
+      "count": 602
+    },
+    {
+      "name": "JustinBieberVEVO",
+      "count": 590
+    },
+    {
+      "name": "Career247",
+      "count": 579
+    },
+    {
+      "name": "Charlie Puth",
+      "count": 297
+    },
+    {
+      "name": "Think School",
+      "count": 259
+    },
+    {
+      "name": "Fireship",
+      "count": 224
+    },
+    {
+      "name": "Pranjal Kamra",
+      "count": 222
+    },
+    {
+      "name": "Sandeep Maheshwari",
+      "count": 219
+    },
+    {
+      "name": "Julian Goldie SEO",
+      "count": 210
+    },
+    {
+      "name": "Bruno Mars",
+      "count": 192
+    },
+    {
+      "name": "Zero1 by Zerodha",
+      "count": 190
+    },
+    {
+      "name": "Firstpost",
+      "count": 180
+    },
+    {
+      "name": "Mint",
+      "count": 172
+    },
+    {
+      "name": "Troye Sivan - Topic",
+      "count": 171
+    },
+    {
+      "name": "RuelVEVO",
+      "count": 171
+    },
+    {
+      "name": "Labour Law Advisor",
+      "count": 171
+    }
+  ],
+  "recent": [
+    {
+      "title": "Troye Sivan - Animal (Live on the Honda Stage)",
+      "url": "https://www.youtube.com/watch?v=XTP2WIcOXro",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Told you so",
+      "url": "https://www.youtube.com/watch?v=VHxDoC8hqtI",
+      "channel": "Maximilian Schwarzmüller",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Real-Time Laravel Without WebSockets (Inertia Polling)",
+      "url": "https://www.youtube.com/watch?v=oFv0vR2Nus8",
+      "channel": "Laravel",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "TanStack &amp; MANY more packages affected - a deep dive &amp; analysis",
+      "url": "https://www.youtube.com/watch?v=cUSKmWK5peA",
+      "channel": "Maximilian Schwarzmüller",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Charlie Puth - One Call Away [Official Video]",
+      "url": "https://www.youtube.com/watch?v=BxuY9FET9Y4",
+      "channel": "Charlie Puth",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "One Direction - Night Changes",
+      "url": "https://www.youtube.com/watch?v=syFZfO_wfMQ",
+      "channel": "OneDirectionVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Ed Sheeran - Photograph (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=nSDgHBxUbVQ",
+      "channel": "Ed Sheeran",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Sam Tompkins - See Me (Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=kvDbMT3fLaY",
+      "channel": "Sam Tompkins",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Jake Miller - Click (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=6PTUw-Gi564",
+      "channel": "Jake Miller",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Ruth B. - Dandelions (Audio)",
+      "url": "https://www.youtube.com/watch?v=W8a4sUabCUo",
+      "channel": "RuthBVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Starlight",
+      "url": "https://www.youtube.com/watch?v=uRWfg-hmPH4",
+      "channel": "Sofia Camara - Topic",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Can’t Take My Eyes Off You (BBC Radio 1’s Live Lounge / The Wonder Residency Pt II / 2020)",
+      "url": "https://www.youtube.com/watch?v=cmRKY1lJw0U",
+      "channel": "Shawn Mendes",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - TALK ME DOWN (Live on the Honda Stage at the iHeartRadio Theater LA)",
+      "url": "https://www.youtube.com/watch?v=9ZHCa102krM",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Strawberries &amp; Cigarettes",
+      "url": "https://www.youtube.com/watch?v=Mw5mAozjC6M",
+      "channel": "Troye Sivan - Topic",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - Rush (Extended / Official Audio)",
+      "url": "https://www.youtube.com/watch?v=U8rGEOlWeVk",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - Got Me Started (Official Video)",
+      "url": "https://www.youtube.com/watch?v=WjLcVqjIkLo",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Justin Bieber - Baby ft. Ludacris",
+      "url": "https://www.youtube.com/watch?v=kffacxfA7G4",
+      "channel": "JustinBieberVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Justin Bieber - Love Yourself (PURPOSE : The Movement)",
+      "url": "https://www.youtube.com/watch?v=oyEuk8j8imI",
+      "channel": "JustinBieberVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "The &quot;PI&quot; (coding) agent is so much more than just another amazing coding agent!",
+      "url": "https://www.youtube.com/watch?v=wVe3XOnio7M",
+      "channel": "Maximilian Schwarzmüller",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Pink Sweat$ - At My Worst (Official Video)",
+      "url": "https://www.youtube.com/watch?v=8CEJoCr_9UI",
+      "channel": "Pink Sweats",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - YOUTH (Live on The Tonight Show with Jimmy Fallon)",
+      "url": "https://www.youtube.com/watch?v=dRVpnyPHfmY",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "AI Agents LOVE CLIs",
+      "url": "https://www.youtube.com/watch?v=-QznXY_pJvw",
+      "channel": "Maximilian Schwarzmüller",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "The 7 phases of AI-driven development",
+      "url": "https://www.youtube.com/watch?v=Ah9p7v7nJWg",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - My My My! (Acoustic)",
+      "url": "https://www.youtube.com/watch?v=GEsK9GudV2M",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - IN A DREAM (from In A Dream EP Live)",
+      "url": "https://www.youtube.com/watch?v=Yu-uGNTamhQ",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Ship working code while you sleep with the Ralph Wiggum technique",
+      "url": "https://www.youtube.com/watch?v=_IK18goX4X8",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Never Run claude /init",
+      "url": "https://www.youtube.com/watch?v=9tmsq-Gvx6g",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - THE QUIET (Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=vykVdJDu28A",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "/handoff is my new favourite skill",
+      "url": "https://www.youtube.com/watch?v=dtAJ2dOd3ko",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Most devs don&#39;t understand what agents are",
+      "url": "https://www.youtube.com/watch?v=AtYtuVTZCQU",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Dhruv - double take (Official Video)",
+      "url": "https://www.youtube.com/watch?v=R8FHtIhWqNo",
+      "channel": "Dhruv",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Jeremy Zucker - comethru (Official Video)",
+      "url": "https://www.youtube.com/watch?v=jO2viLEW-1A",
+      "channel": "JeremyZuckerVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Learn anything with the /teach skill",
+      "url": "https://www.youtube.com/watch?v=s5T5oQJcJ6U",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Most devs don&#39;t understand how LLM tokens work",
+      "url": "https://www.youtube.com/watch?v=nKSk_TiR8YA",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Red Green Refactor is OP With Claude Code",
+      "url": "https://www.youtube.com/watch?v=hYZdIwFIy-c",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Shawn Mendes - Stitches (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=VbfpW0pbvaU",
+      "channel": "ShawnMendesVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "How to actually force Claude Code to use the right CLI (don&#39;t use CLAUDE.md)",
+      "url": "https://www.youtube.com/watch?v=3CSi8QAoN-s",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "5 Claude Code skills I use every single day",
+      "url": "https://www.youtube.com/watch?v=EJyuu6zlQCg",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "I Open-Sourced My Own AFK Software Factory",
+      "url": "https://www.youtube.com/watch?v=E5-QK3CDVQM",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "I was an AI skeptic. Then I tried plan mode",
+      "url": "https://www.youtube.com/watch?v=WNx-s-RxVxk",
+      "channel": "Matt Pocock",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "OneRepublic - Counting Stars",
+      "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+      "channel": "OneRepublicVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "New Money Tunnel: Dollars to India &#39;tethered&#39; to Stablecoins | Ankit Agrawal Study IQ",
+      "url": "https://www.youtube.com/watch?v=lQCHnmCylhw",
+      "channel": "StudyIQ IAS",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Who&#39;s winning (&amp; losing) the AI race?",
+      "url": "https://www.youtube.com/watch?v=gK-7TKC7kvY",
+      "channel": "TechAltar",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Harry Styles - Falling (Live From The BRIT Awards, London 2020)",
+      "url": "https://www.youtube.com/watch?v=bFSFpHjsLY0",
+      "channel": "HarryStylesVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Intro to Agent Skills",
+      "url": "https://www.youtube.com/watch?v=4mnP1lRdUm8",
+      "channel": "Google Antigravity",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - SWIMMING POOLS (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=a9td-QhCGSk",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - HEAVEN (Live on the Honda Stage at the iHeartRadio Theater LA)",
+      "url": "https://www.youtube.com/watch?v=6YD2hntoeSo",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Which Antigravity surface should I use? 2.0 vs CLI vs IDE vs SDK",
+      "url": "https://www.youtube.com/watch?v=04IqH38SlOI",
+      "channel": "Google Antigravity",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - BITE (Live on the Honda Stage at the iHeartRadio Theater LA)",
+      "url": "https://www.youtube.com/watch?v=W2uFu8xiWnY",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Mission Report Ep. 05 | Antigravity Updates",
+      "url": "https://www.youtube.com/watch?v=uivEgGR9go4",
+      "channel": "Google Antigravity",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Shawn Mendes - Wonder",
+      "url": "https://www.youtube.com/watch?v=fHeQemJJQII",
+      "channel": "ShawnMendesVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "CHARLIE PUTH - THAT&#39;S NOT HOW THIS WORKS (FEAT. DAN + SHAY) [official music video]",
+      "url": "https://www.youtube.com/watch?v=PAKFzFqJa58",
+      "channel": "Charlie Puth",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Fallin&#39; All In You",
+      "url": "https://www.youtube.com/watch?v=D5P1R6CRsoM",
+      "channel": "Shawn Mendes - Topic",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Shawn Mendes - Three Empty Words (Paper Mate InkJoy Live Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=Ou413HaAJj4",
+      "channel": "Shawn Mendes",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Ed Sheeran - Barcelona [Official Audio]",
+      "url": "https://www.youtube.com/watch?v=OVO4LhrOFiY",
+      "channel": "Ed Sheeran",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Justin Bieber, BloodPop® - Friends (Official Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=8e4f9f-j-5Y",
+      "channel": "BloodPopVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Martin Garrix &amp; Troye Sivan - There For You (Official Video)",
+      "url": "https://www.youtube.com/watch?v=pNNMr5glICM",
+      "channel": "Martin Garrix",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Lauv - Love U Like That [Official Video]",
+      "url": "https://www.youtube.com/watch?v=7ympPwhl0iU",
+      "channel": "Lauv",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Justin Bieber - Somebody (Visualizer)",
+      "url": "https://www.youtube.com/watch?v=jLQrk6rmX6w",
+      "channel": "JustinBieberVEVO",
+      "time": "Jul 8, 2026"
+    },
+    {
+      "title": "Troye Sivan - Angel Baby (Official Video)",
+      "url": "https://www.youtube.com/watch?v=IR-6KE8C4VQ",
+      "channel": "TroyeSivanVEVO",
+      "time": "Jul 8, 2026"
+    }
+  ]
+}

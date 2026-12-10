@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import TwinChat from '../../features/ai/TwinChat.tsx';
+---
+
+<Site title="Digital Twin" description="Ask the bench: chat with the AI digital twin of Chirag Singhal, answering only from the public pages of this site." path="/me/twin/" flag="meTwin">
+  <PageIntro
+    title="Ask the bench"
+    lede="Chat with my AI digital twin. It answers only from the public pages of this site."
+    note="Free providers in order: Pollinations, then Puter (your account), then your own Gemini, Groq or OpenRouter key, then the g4f.dev client last. Questions go straight from your browser to the provider; this site stores nothing."
+  />
+  <div class="max-w-3xl"><TwinChat client:visible /></div>
+</Site>

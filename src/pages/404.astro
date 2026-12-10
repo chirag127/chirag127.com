@@ -1,12 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
 ---
-<Base title="Page not found" description="This page does not exist on chirag127.com." path="/404/">
-  <h1>Page not found</h1>
-  <p>This page does not exist. It may have moved when the site was rebuilt.</p>
-  <ul>
-    <li><a href="/">Go to the home page</a></li>
-    <li><a href="/projects/">See projects</a></li>
-    <li><a href="/resume/">Read the resume</a></li>
+
+<Site title="Page not found" description="This page does not exist on chirag127.com." path="/404/" noindex>
+  <h1 class="text-3xl font-semibold tracking-tight">Page not found</h1>
+  <p class="mt-3 text-muted-foreground">This page does not exist. It may have moved when the site was rebuilt.</p>
+  <ul class="mt-4 list-disc space-y-1 pl-5">
+    <li><a class="underline underline-offset-4" href="/">Go to the home page</a></li>
+    <li><a class="underline underline-offset-4" href="/work/projects/">See projects</a></li>
+    <li><a class="underline underline-offset-4" href="/resume/">Read the resume</a></li>
   </ul>
-</Base>
+</Site>

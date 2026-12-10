@@ -1,0 +1,19 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import StatGrid from '../../../components/StatGrid.astro';
+import { MUSIC, fmtNumber } from '../../../lib/feeds-data.ts';
+const topCount = MUSIC.topArtistsAllTime.reduce((n, a) => n + a.count, 0);
+---
+
+<Site title="Music Stats" description="Listening stats of Chirag Singhal from ListenBrainz." path="/library/music/stats/" flag="libraryMusic">
+  <PageIntro title="Music stats" lede="Lifetime totals from ListenBrainz." />
+  <StatGrid
+    stats={[
+      { label: 'Total listens', value: MUSIC.totalListens ? fmtNumber(MUSIC.totalListens) : 'Not in snapshot' },
+      { label: 'Listens to top 50 artists', value: fmtNumber(topCount) },
+      { label: 'Top artist', value: MUSIC.topArtistsAllTime[0]?.artist ?? 'None yet' },
+      { label: 'Recent listens shown', value: fmtNumber(MUSIC.recent.length) },
+    ]}
+  />
+</Site>

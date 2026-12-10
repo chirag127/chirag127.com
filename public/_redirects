@@ -1,0 +1,25 @@
+# Old chirag127.com and me.oriz.in paths to the new structure (301).
+/about/ /me/ 301
+/experience/ /work/career/ 301
+/projects/ /work/projects/ 301
+/skills/ /work/skills/ 301
+/writing/ /work/blog/ 301
+/contact/ /connect/contact/ 301
+/media/ /library/ 301
+/media/music/ /library/music/ 301
+/media/movies/ /library/movies/ 301
+/media/tv/ /library/tv/ 301
+/media/anime/ /library/anime/ 301
+/media/manga/ /library/manga/ 301
+/media/books/ /library/books/ 301
+/media/activity/ /library/activity/ 301
+/music/ /library/music/ 301
+/movies/ /library/movies/ 301
+/tv/ /library/tv/ 301
+/anime/ /library/anime/ 301
+/manga/ /library/manga/ 301
+/books/ /library/books/ 301
+/activity/ /library/activity/ 301
+/sign-in/ /account/ 301
+/networth/ / 301
+/me/google/ /me/stats/ 301

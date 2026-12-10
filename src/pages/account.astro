@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import PageIntro from '../components/PageIntro.astro';
+import AccountPanel from '../features/account/AccountPanel.tsx';
+const env = import.meta.env;
+const config =
+  env.PUBLIC_FIREBASE_API_KEY && env.PUBLIC_FIREBASE_AUTH_DOMAIN && env.PUBLIC_FIREBASE_PROJECT_ID && env.PUBLIC_FIREBASE_APP_ID
+    ? {
+        apiKey: String(env.PUBLIC_FIREBASE_API_KEY),
+        authDomain: String(env.PUBLIC_FIREBASE_AUTH_DOMAIN),
+        projectId: String(env.PUBLIC_FIREBASE_PROJECT_ID),
+        appId: String(env.PUBLIC_FIREBASE_APP_ID),
+      }
+    : null;
+---
+
+<Site title="Account" description="Optional sign-in to sync your pinned pages on chirag127.com." path="/account/" flag="account" noindex>
+  <PageIntro title="Account" lede="Sign in only if you want your pinned pages on every device. Every page stays open without an account." />
+  <AccountPanel client:only="react" config={config} />
+</Site>

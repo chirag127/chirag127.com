@@ -1,0 +1,32 @@
+---
+// Labelled ad area below the main content. Off by default: renders nothing unless
+// PUBLIC_ADS_ENABLED=true and PUBLIC_ADSENSE_CLIENT is set. The script loads lazily when the slot nears the viewport.
+const enabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+const client = (import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined)?.trim();
+---
+
+{
+  enabled && client && (
+    <aside aria-label="Advertisement" class="mt-12 min-h-[120px] rounded-xl border border-dashed border-border p-3">
+      <p class="mb-2 text-xs text-muted-foreground">Advertisement</p>
+      <ins class="adsbygoogle block" data-ad-client={client} data-ad-format="auto" data-full-width-responsive="true" />
+      <script is:inline data-ad-client={client}>
+        (() => {
+          const slot = document.currentScript.previousElementSibling;
+          const client = document.currentScript.dataset.adClient;
+          const io = new IntersectionObserver(entries => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            io.disconnect();
+            const s = document.createElement('script');
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+            document.head.append(s);
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          }, { rootMargin: '200px' });
+          io.observe(slot);
+        })();
+      </script>
+    </aside>
+  )
+}

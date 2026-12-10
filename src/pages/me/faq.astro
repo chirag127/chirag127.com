@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { AVAILABILITY, COLOPHON, FAQ, LEARNING } from '../../data/personal.ts';
+import { SITE } from '../../data/profile.ts';
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const links = [
+  ['GitHub', SITE.github],
+  ['DEV', SITE.devto],
+  ['npm', SITE.npm],
+  ['oriz.in', SITE.oriz],
+] as const;
+---
+
+<Site title="FAQ" description="Frequently asked questions about Chirag Singhal, his availability and how this site is built." path="/me/faq/" flag="meFaq" schema={[faqLd]}>
+  <PageIntro title="FAQ" lede="Common questions, availability and how this site is built." />
+  <dl class="grid gap-3">
+    {FAQ.map(f => (
+      <div class="rounded-xl border border-border p-4"><dt class="font-medium">{f.q}</dt><dd class="mt-1 text-sm text-muted-foreground">{f.a}</dd></div>
+    ))}
+  </dl>
+  <Section title="Availability">
+    <dl class="grid gap-2 sm:grid-cols-2">{AVAILABILITY.map(([k, v]) => <div class="rounded-xl border border-border p-4"><dt class="font-medium">{k}</dt><dd class="mt-1 text-sm text-muted-foreground">{v}</dd></div>)}</dl>
+  </Section>
+  <Section title="Learning now"><ul class="list-disc space-y-1 pl-5">{LEARNING.map(l => <li>{l}</li>)}</ul></Section>
+  <Section title="Elsewhere">
+    <ul class="flex flex-wrap gap-4">{links.map(([l, h]) => <li><a class="underline underline-offset-4" href={h}>{l}</a></li>)}</ul>
+  </Section>
+  <Section title="Colophon">
+    <dl class="grid gap-2">{COLOPHON.map(c => <div><dt class="inline font-medium">{c.k}: </dt><dd class="inline text-muted-foreground">{c.v}</dd></div>)}</dl>
+  </Section>
+</Site>

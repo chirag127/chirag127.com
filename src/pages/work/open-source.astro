@@ -1,0 +1,61 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { SITE } from '../../data/profile.ts';
+import { BUILD_DATE, getNpmPackages, getRepos } from '../../lib/data.ts';
+import { fmtDay, fmtNumber } from '../../lib/feeds-data.ts';
+
+const repos = await getRepos();
+const npm = await getNpmPackages();
+const own = repos.filter(r => !r.fork).sort((a, b) => b.stars - a.stars || Date.parse(b.pushedAt) - Date.parse(a.pushedAt));
+const stars = own.reduce((n, r) => n + r.stars, 0);
+const active = own.filter(r => !r.archived);
+---
+
+<Site title="Open Source" description="Open-source work of Chirag Singhal: every public GitHub repository and npm package, with stars and last push dates." path="/work/open-source/" flag="workOpenSource">
+  <PageIntro title="Open Source" lede="Everything public, read from GitHub and npm." note={`Read on ${BUILD_DATE}.`} />
+  <StatGrid
+    stats={[
+      { label: 'Public repositories', value: fmtNumber(own.length) },
+      { label: 'Active (not archived)', value: fmtNumber(active.length) },
+      { label: 'Stars', value: fmtNumber(stars) },
+      { label: 'npm packages', value: fmtNumber(npm.length) },
+    ]}
+  />
+  <Section title="Repositories" description="Non-fork repositories, most stars first.">
+    <div class="rounded-xl border border-border">
+      <Table>
+        <TableHeader>
+          <TableRow><TableHead>Repository</TableHead><TableHead>Language</TableHead><TableHead className="text-right">Stars</TableHead><TableHead>Last push</TableHead></TableRow>
+        </TableHeader>
+        <TableBody>
+          {own.slice(0, 150).map(r => (
+            <TableRow>
+              <TableCell><a class="font-medium underline underline-offset-4" href={r.url}>{r.name}</a>{r.archived && <span class="ml-2 text-xs text-muted-foreground">archived</span>}</TableCell>
+              <TableCell>{r.language ?? ''}</TableCell>
+              <TableCell className="text-right tabular-nums">{r.stars}</TableCell>
+              <TableCell>{fmtDay(r.pushedAt)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+    <p class="mt-3 text-sm"><a class="underline underline-offset-4" href={`${SITE.github}?tab=repositories`}>All repositories on GitHub</a></p>
+  </Section>
+  {npm.length > 0 && (
+    <Section title="npm packages">
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {npm.map(p => (
+          <li class="rounded-xl border border-border p-4">
+            <a class="font-medium underline underline-offset-4" href={p.url}>{p.name}</a>
+            <span class="ml-2 text-xs text-muted-foreground">v{p.version}</span>
+            {p.description && <p class="mt-1 text-sm text-muted-foreground">{p.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+</Site>

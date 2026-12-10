@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import CardList from '../../components/CardList.astro';
+import { DECISION_PRINCIPLES, MANIFESTO, VALUES } from '../../data/personal.ts';
+---
+
+<Site title="Values" description="Values, manifesto and decision principles of Chirag Singhal." path="/me/values/" flag="meValues">
+  <PageIntro title="Values and manifesto" lede="Positions that override taste, deadlines and dopamine." />
+  <Section title="Manifesto"><CardList items={MANIFESTO} /></Section>
+  <Section title="Values"><CardList items={VALUES} /></Section>
+  <Section title="Decision principles"><CardList items={DECISION_PRINCIPLES} /></Section>
+</Site>

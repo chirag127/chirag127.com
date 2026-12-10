@@ -1,0 +1,24 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { REDDIT, fmtDay } from '../../lib/feeds-data.ts';
+---
+
+<Site title="Reddit" description="Reddit profile of Chirag Singhal." path="/me/reddit/" flag="meReddit">
+  <PageIntro
+    title="Reddit"
+    lede="My Reddit profile."
+    note="Reddit blocks anonymous API reads since 2026, so this page links to the profile and lists posts added by hand."
+  />
+  <a class={buttonVariants()} href={REDDIT.profileUrl}>Open my Reddit profile</a>
+  {
+    REDDIT.posts.length > 0 && (
+      <ul class="mt-6 grid gap-2">
+        {REDDIT.posts.map(p => (
+          <li><a class="font-medium underline underline-offset-4" href={p.url}>{p.title}</a> <span class="text-sm text-muted-foreground">r/{p.subreddit}, {fmtDay(p.date)}, posted on Reddit</span></li>
+        ))}
+      </ul>
+    )
+  }
+</Site>

@@ -1,0 +1,22 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import RankList from '../../../components/RankList.astro';
+import { MUSIC } from '../../../lib/feeds-data.ts';
+const counts = new Map<string, { label: string; count: number }>();
+for (const l of MUSIC.recent) {
+  const key = `${l.track} by ${l.artist}`;
+  counts.set(key, { label: key, count: (counts.get(key)?.count ?? 0) + 1 });
+}
+const rows = MUSIC.topTracks.length > 0
+  ? MUSIC.topTracks.map(t => ({ label: `${t.track} by ${t.artist}`, count: t.count }))
+  : [...counts.values()].sort((a, b) => b.count - a.count);
+---
+
+<Site title="Top Tracks" description="Top tracks of Chirag Singhal from ListenBrainz." path="/library/music/top-tracks/" flag="libraryMusic">
+  <PageIntro
+    title="Top tracks"
+    lede={MUSIC.topTracks.length > 0 ? 'Ranked by listen count on ListenBrainz, all time.' : 'Counted from the recent listens in the last snapshot.'}
+  />
+  <RankList rows={rows} />
+</Site>

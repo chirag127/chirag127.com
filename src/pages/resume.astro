@@ -1,65 +1,61 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import { buttonVariants } from '@/components/ui/button';
 import { EDUCATION, FEATURED, HONOURS, MAILTO, ROLES, SITE, SKILL_GROUPS, SUMMARY } from '../data/profile.ts';
-const resumeProjects = FEATURED.filter((p) => ['rag-lens', 'Clear-Thought-MCP-server', 'go-vault', 'agent-plugins', 'OmniDistribute', 'deploy-kit'].includes(p.repo ?? ''));
+const resumeProjects = FEATURED.filter(p =>
+  ['rag-lens', 'Clear-Thought-MCP-server', 'go-vault', 'agent-plugins', 'OmniDistribute', 'deploy-kit'].includes(p.repo ?? ''),
+);
 ---
-<Base title="Resume" description="Resume of Chirag Singhal, backend and applied AI engineer. Read it here or download the printable PDF." path="/resume/">
-  <div class="cluster no-print">
-    <a class="btn" href="/resume/chirag-singhal-resume.pdf" download>Download PDF resume</a>
-    <button class="btn btn--secondary" type="button" id="print-resume">Print this page</button>
-  </div>
 
-  <article class="resume" aria-labelledby="resume-name">
+<Site title="Resume" description="Resume of Chirag Singhal, backend and applied AI engineer. Read it here or download the printable PDF." path="/resume/" flag="resume">
+  <div data-print-hide class="mb-6 flex flex-wrap gap-2">
+    <a class={buttonVariants()} href="/resume/chirag-singhal-resume.pdf" download>Download PDF resume</a>
+    <button class={buttonVariants({ variant: 'outline' })} type="button" id="print-resume">Print this page</button>
+  </div>
+  <article class="max-w-3xl space-y-6" aria-labelledby="resume-name">
     <header>
-      <h1 id="resume-name">{SITE.name}</h1>
-      <p class="lede">{SITE.role}. SAP CPQ and Lead-to-Cash.</p>
-      <p class="cluster resume-contact">
-        <a href={MAILTO}>{SITE.email}</a>
-        <a href={SITE.github}>github.com/chirag127</a>
-        <a href={SITE.linkedin}>linkedin.com/in/chirag127</a>
-        <a href={`${SITE.url}/`}>chirag127.com</a>
+      <h1 id="resume-name" class="text-3xl font-semibold tracking-tight">{SITE.name}</h1>
+      <p class="mt-1 text-lg text-muted-foreground">{SITE.role}. SAP CPQ and Lead-to-Cash.</p>
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <a class="underline underline-offset-4" href={MAILTO}>{SITE.email}</a>
+        <a class="underline underline-offset-4" href={SITE.github}>github.com/chirag127</a>
+        <a class="underline underline-offset-4" href={SITE.linkedin}>linkedin.com/in/chirag127</a>
+        <a class="underline underline-offset-4" href={`${SITE.url}/`}>chirag127.com</a>
         <span>{SITE.location}</span>
       </p>
     </header>
-
-    <h2>Summary</h2>
-    <p>{SUMMARY}</p>
-
-    <h2>Experience</h2>
-    {ROLES.map((r) => (
-      <section class="entry">
-        <h3>{r.title}, {r.org}</h3>
-        <p class="meta">{r.start} to {r.end}. {r.mode}.</p>
-        <ul>
-          {r.points.map((p) => <li>{p}</li>)}
-        </ul>
-      </section>
-    ))}
-
-    <h2>Selected projects</h2>
-    <ul>
-      {resumeProjects.map((p) => (
-        <li><strong>{p.name}</strong> ({p.tech.join(', ')}). {p.text} <a href={p.url}>Code for {p.name}</a></li>
+    <section><h2 class="text-xl font-semibold">Summary</h2><p class="mt-2">{SUMMARY}</p></section>
+    <section>
+      <h2 class="text-xl font-semibold">Experience</h2>
+      {ROLES.map(r => (
+        <div class="mt-3">
+          <h3 class="font-semibold">{r.title}, {r.org}</h3>
+          <p class="text-sm text-muted-foreground">{r.start} to {r.end}. {r.mode}.</p>
+          <ul class="mt-1 list-disc space-y-1 pl-5">{r.points.map(p => <li>{p}</li>)}</ul>
+        </div>
       ))}
-    </ul>
-
-    <h2>Skills</h2>
-    <dl>
-      {SKILL_GROUPS.slice(0, 6).map((g) => (
-        <>
-          <dt>{g.title}</dt>
-          <dd>{g.items.join(', ')}</dd>
-        </>
-      ))}
-    </dl>
-
-    <h2>Education</h2>
-    <ul>
-      {EDUCATION.map((e) => <li><strong>{e.title}</strong>, {e.org}, {e.years}. {e.note}</li>)}
-      {HONOURS.map((h) => <li>{h}</li>)}
-    </ul>
+    </section>
+    <section>
+      <h2 class="text-xl font-semibold">Selected projects</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        {resumeProjects.map(p => <li><strong>{p.name}</strong> ({p.tech.join(', ')}). {p.text} <a class="underline underline-offset-4" href={p.url}>Code for {p.name}</a></li>)}
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-xl font-semibold">Skills</h2>
+      <dl class="mt-2 grid gap-1">
+        {SKILL_GROUPS.slice(0, 6).map(g => <div><dt class="inline font-medium">{g.title}: </dt><dd class="inline">{g.items.join(', ')}</dd></div>)}
+      </dl>
+    </section>
+    <section>
+      <h2 class="text-xl font-semibold">Education</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        {EDUCATION.map(e => <li><strong>{e.title}</strong>, {e.org}, {e.years}. {e.note}</li>)}
+        {HONOURS.map(h => <li>{h}</li>)}
+      </ul>
+    </section>
   </article>
-</Base>
+</Site>
 
 <script>
   document.getElementById('print-resume')?.addEventListener('click', () => window.print());

@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CardList from '../../components/CardList.astro';
+import { MAILTO, SITE } from '../../data/profile.ts';
+const links = [
+  { title: 'Email', href: MAILTO, body: SITE.email },
+  { title: 'GitHub', href: SITE.github, body: 'Open-source work and hundreds of public repositories.' },
+  { title: 'LinkedIn', href: SITE.linkedin, body: 'Professional profile.' },
+  { title: 'DEV', href: SITE.devto, body: 'Technical articles.' },
+  { title: 'npm', href: SITE.npm, body: 'Published packages.' },
+  { title: 'oriz.in', href: SITE.oriz, body: 'Free tools, guides and data.' },
+  { title: 'Contact form', href: '/connect/contact/', body: 'Write a message that opens in your mail app.' },
+];
+---
+
+<Site title="Connect" description="Ways to reach Chirag Singhal: email, GitHub, LinkedIn, DEV, npm and oriz.in." path="/connect/" flag="connect">
+  <PageIntro title="Connect" lede="Links and contact." />
+  <CardList items={links} />
+</Site>

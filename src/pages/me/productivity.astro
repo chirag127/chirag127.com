@@ -1,0 +1,31 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import { PRODUCTIVITY, fmtNumber } from '../../lib/feeds-data.ts';
+const p = PRODUCTIVITY;
+---
+
+<Site title="Productivity" description="Habits, dailies and to-dos of Chirag Singhal from Habitica, plus Toggl time tracking." path="/me/productivity/" flag="meProductivity">
+  <PageIntro title="Productivity" lede="Habits and dailies from Habitica, time tracking from Toggl." />
+  <StatGrid
+    stats={[
+      { label: 'Habits', value: fmtNumber(p.habits.length) },
+      { label: 'Dailies', value: fmtNumber(p.dailies.length) },
+      { label: 'Open to-dos', value: fmtNumber(p.todos.filter(t => !t.completed).length) },
+      { label: 'Tracked hours, 30 days', value: p.timeTracking ? String(p.timeTracking.hours) : 'No data' },
+    ]}
+  />
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <Section title="Habits">
+      <ul class="grid gap-1.5 text-sm">{p.habits.map(h => <li>{h.text} <span class="text-xs text-muted-foreground">+{h.up} / -{h.down}</span></li>)}</ul>
+    </Section>
+    <Section title="Dailies">
+      <ul class="grid gap-1.5 text-sm">{p.dailies.map(d => <li>{d.text} <span class="text-xs text-muted-foreground">streak {d.streak}</span></li>)}</ul>
+    </Section>
+    <Section title="To-dos">
+      <ul class="grid gap-1.5 text-sm">{p.todos.map(t => <li>{t.completed ? 'Done: ' : ''}{t.text}</li>)}</ul>
+    </Section>
+  </div>
+</Site>

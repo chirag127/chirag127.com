@@ -1,0 +1,31 @@
+---
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+interface Props {
+  stats: { label: string; value: string | number; href?: string; note?: string }[];
+}
+const { stats } = Astro.props;
+---
+
+<ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+  {
+    stats.map(s => (
+      <li>
+        <Card size="sm" className="h-full">
+          <CardHeader>
+            <CardDescription>{s.label}</CardDescription>
+            <CardTitle className="text-2xl font-semibold tabular-nums">
+              {s.href ? (
+                <a class="hover:underline" href={s.href}>
+                  {s.value}
+                </a>
+              ) : (
+                s.value
+              )}
+            </CardTitle>
+          </CardHeader>
+          {s.note && <CardContent className="text-xs text-muted-foreground">{s.note}</CardContent>}
+        </Card>
+      </li>
+    ))
+  }
+</ul>

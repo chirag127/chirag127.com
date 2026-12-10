@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CardList from '../../components/CardList.astro';
+import { isPageEnabled } from '../../data/page-flags.ts';
+import { SHELVES, shelfCount } from '../../lib/shelves.ts';
+import { DISCOVER, GAMES, MUSIC, PODCASTS, VIDEOS, fmtNumber } from '../../lib/feeds-data.ts';
+
+const items = [
+  { flag: 'libraryShelf', title: 'Poster shelf', href: '/library/shelf/', body: 'Everything finished, in one wall of covers.' },
+  { flag: 'libraryMusic', title: 'Music', href: '/library/music/', body: `${fmtNumber(MUSIC.recent.length)} recent listens, ${fmtNumber(MUSIC.topArtistsAllTime.length)} top artists.` },
+  ...SHELVES.map(s => ({ flag: s.flag, title: s.label, href: `/library/${s.id}/`, body: `${fmtNumber(shelfCount(s))} items. ${s.intro}` })),
+  { flag: 'libraryDiscover', title: 'Discover', href: '/library/discover/', body: `${DISCOVER.rows.length} rows of trending films and TV.` },
+  { flag: 'libraryGaming', title: 'Gaming', href: '/library/gaming/', body: `${fmtNumber(GAMES.items.length)} games tracked.` },
+  { flag: 'libraryVideos', title: 'Videos', href: '/library/videos/', body: `${fmtNumber(VIDEOS.total)} videos watched, top channels.` },
+  { flag: 'libraryPodcasts', title: 'Podcasts', href: '/library/podcasts/', body: `${PODCASTS.shows.length} shows I follow.` },
+  { flag: 'libraryActivity', title: 'Activity', href: '/library/activity/', body: 'The latest across music and shelves.' },
+] as const;
+const shown = items.filter(i => isPageEnabled(i.flag));
+---
+
+<Site title="Library" description="The library of Chirag Singhal: music, films, TV, anime, manga, books, games, videos and podcasts, from public feeds." path="/library/" flag="library">
+  <PageIntro title="Library" lede="What I listen to, watch and read. Every shelf comes from a public feed." />
+  <CardList items={shown.map(({ title, href, body }) => ({ title, href, body }))} />
+</Site>

@@ -1,0 +1,40 @@
+name: refresh-feeds
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch:feeds
+        env:
+          LISTENBRAINZ_USERNAME: ${{ secrets.LISTENBRAINZ_USERNAME }}
+          ANILIST_USERNAME: ${{ secrets.ANILIST_USERNAME }}
+          MAL_USERNAME: ${{ secrets.MAL_USERNAME }}
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TRAKT_USERNAME: ${{ secrets.TRAKT_USERNAME }}
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+          OL_USERNAME: ${{ secrets.OL_USERNAME }}
+          HABITICA_USER_ID: ${{ secrets.HABITICA_USER_ID }}
+          HABITICA_API_TOKEN: ${{ secrets.HABITICA_API_TOKEN }}
+          TOGGL_API_TOKEN: ${{ secrets.TOGGL_API_TOKEN }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_JOURNAL_DB_ID: ${{ secrets.NOTION_JOURNAL_DB_ID }}
+      - run: npm run test:unit
+      - name: Commit updated snapshots
+        run: |
+          git config user.name "chirag127"
+          git config user.email "76880977+chirag127@users.noreply.github.com"
+          git add src/data/feeds/
+          git diff --cached --quiet || (git commit -m "chore(feeds): daily public snapshot refresh" && git push)

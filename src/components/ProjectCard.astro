@@ -1,25 +1,30 @@
 ---
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { FeaturedWithStats } from '../lib/github.ts';
 interface Props {
   project: FeaturedWithStats;
-  level?: 'h2' | 'h3';
 }
-const { project: p, level = 'h3' } = Astro.props;
-const Heading = level;
+const { project: p } = Astro.props;
 ---
-<article class="card project">
-  <p class="meta">{p.track}</p>
-  <Heading class="card-title">{p.name}</Heading>
-  <p>{p.text}</p>
-  <ul class="tags" aria-label="Technologies">
-    {p.tech.map((t) => <li>{t}</li>)}
-  </ul>
-  <p class="meta">
-    {p.stars !== null && <span>{p.stars} {p.stars === 1 ? 'star' : 'stars'} on GitHub. </span>}
-    {p.archived && <span>Archived: finished and kept read-only. </span>}
-  </p>
-  <p class="cluster">
-    <a href={p.url}>Code for {p.name}</a>
-    {p.live && <a href={p.live}>Live site for {p.name}</a>}
-  </p>
-</article>
+
+<Card className="h-full">
+  <CardHeader>
+    <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{p.track}</p>
+    <CardTitle><h3 class="text-base font-medium">{p.name}</h3></CardTitle>
+    <CardDescription>{p.text}</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Technologies">
+      {p.tech.map(t => <li><Badge variant="secondary">{t}</Badge></li>)}
+    </ul>
+    <p class="text-xs text-muted-foreground">
+      {p.stars !== null && <span>{p.stars} {p.stars === 1 ? 'star' : 'stars'} on GitHub. </span>}
+      {p.archived && <span>Archived: finished and kept read-only.</span>}
+    </p>
+  </CardContent>
+  <CardFooter className="mt-auto flex flex-wrap gap-4 text-sm">
+    <a class="font-medium underline underline-offset-4" href={p.url}>Code for {p.name}</a>
+    {p.live && <a class="font-medium underline underline-offset-4" href={p.live}>Live site for {p.name}</a>}
+  </CardFooter>
+</Card>

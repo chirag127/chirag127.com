@@ -18,20 +18,11 @@ export const SITE = {
   avatar: 'https://avatars.githubusercontent.com/u/76880977?v=4',
   location: 'India',
   source: 'https://github.com/chirag127/chirag127.com',
+  npm: 'https://www.npmjs.com/~chirag127',
+  reddit: 'https://www.reddit.com/user/chirag127/',
 } as const;
 
 export const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('Hello from chirag127.com')}`;
-
-export const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
-  { href: '/experience/', label: 'Experience' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/skills/', label: 'Skills' },
-  { href: '/resume/', label: 'Resume' },
-  { href: '/writing/', label: 'Writing' },
-  { href: '/contact/', label: 'Contact' },
-] as const;
 
 export const SUMMARY =
   'Software engineer with 3+ years across backend, full-stack and applied AI. I build APIs, event-driven pipelines, retrieval (RAG) systems and tools for AI agents. At Tata Consultancy Services I work on SAP CPQ (Configure, Price, Quote) and Lead-to-Cash, and build AI tooling that speeds up that work. Outside the day job I build oriz.in, a family of free, privacy-first web tools, and open-source MCP servers.';
@@ -215,14 +206,6 @@ export const FEATURED: FeaturedProject[] = [
     tech: ['Astro', 'TypeScript', 'Cloudflare Workers'],
   },
   {
-    name: 'Clear Paper',
-    repo: 'clear-paper',
-    url: 'https://github.com/chirag127/clear-paper',
-    track: 'Product',
-    text: 'Light, high-contrast design system with 7:1 text contrast, large type and no motion. This site uses it.',
-    tech: ['CSS', 'Design tokens', 'Accessibility'],
-  },
-  {
     name: 'olivia',
     repo: 'olivia',
     url: 'https://github.com/chirag127/olivia',
@@ -317,27 +300,61 @@ export const HONOURS = [
   'Claude Certified Associate, Foundations (Anthropic, 2026).',
 ] as const;
 
-export const COURSES = [
+export const CERTIFICATIONS = [
+  {
+    title: 'Claude Certified Associate, Foundations',
+    issuer: 'Anthropic',
+    year: '2026',
+    url: 'https://www.anthropic.com/',
+    skills: ['Claude', 'LLMs', 'Prompting', 'Agents'],
+    note: 'The credential that matches the work: agent tooling and MCP servers, built and shipped.',
+  },
+] as const;
+
+/** Completed through Udemy Business, provided by the employer. Each entry is [course, author]. */
+export const COURSES: { group: string; courses: [string, string][] }[] = [
   {
     group: 'AI and LLMs',
-    items: [
-      'Claude Code: The Practical Guide',
-      'Generative AI for Beginners',
-      'Intro to MCP (Model Context Protocol)',
-      'Executive Briefing: AI and ChatGPT',
-      'AI Ethics and Responsible Use',
-      'Vibe Coding from Scratch',
+    courses: [
+      ['Claude Code: The Practical Guide', 'Academind, Maximilian Schwarzmüller'],
+      ['Generative AI for Beginners', 'Aakriti E-Learning'],
+      ['Executive Briefing: AI and ChatGPT', 'Kirill Eremenko, SuperDataScience'],
+      ['Intro to MCP (Model Context Protocol)', 'Yash Thakker'],
+      ['AI Ethics and Responsible Use', 'Aggarwal, Singla'],
+      ['Vibe Coding from Scratch', 'Federico Garay'],
     ],
   },
-  { group: 'Machine learning', items: ['Intro to ML for Data Engineers'] },
+  { group: 'Machine learning', courses: [['Intro to ML for Data Engineers', 'Mike West']] },
   {
     group: 'Python',
-    items: [
-      'Python for Beginners (Python 3)',
-      'Practical Python Step by Step',
-      'Automate the Boring Stuff with Python',
+    courses: [
+      ['Python for Beginners (Python 3)', 'Jason Cannon'],
+      ['Practical Python Step by Step (Python 3)', 'Edouard Renard'],
+      ['Automate the Boring Stuff with Python', 'Al Sweigart'],
     ],
   },
-  { group: 'Compliance', items: ['EU AI Act Compliance Masterclass 2026', 'Credit Card Security Basics'] },
-  { group: 'Delivery', items: ['Agile Project Management in 30 Minutes'] },
-] as const;
+  {
+    group: 'Compliance',
+    courses: [
+      ['EU AI Act Compliance Masterclass 2026', 'Taimur Ijlal'],
+      ['Credit Card Security Basics', 'Carrie White'],
+    ],
+  },
+  { group: 'JavaScript', courses: [['Master KnockoutJS: JavaScript MVVM', 'SkillBakery Studio']] },
+  {
+    group: 'Productivity',
+    courses: [
+      ['Agile Project Management in 30 Minutes', 'Crystal Richards'],
+      ['A Mini Course on Time Management', 'Brandon Hakim'],
+    ],
+  },
+  {
+    group: 'Soft skills',
+    courses: [
+      ['Write Better Emails', 'Hassan Osman'],
+      ['Building Your English Brain', 'Luke Priddy'],
+      ['Negotiation Secrets for Master Negotiators', 'Dr. Claudia Winkler'],
+      ['Successful Negotiation: Master Your Negotiating Skills', 'Chris Croft'],
+    ],
+  },
+];

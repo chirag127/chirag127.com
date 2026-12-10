@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-10T10:55:08.354Z",
+  "sources": [
+    {
+      "id": "goodreads",
+      "name": "Goodreads",
+      "feeds": "Books",
+      "auth": "none",
+      "state": "dropped",
+      "rows": 0,
+      "note": "Shelf RSS returns 404; replaced by Open Library.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "hashnode",
+      "name": "Hashnode",
+      "feeds": "Writing",
+      "auth": "none",
+      "state": "dropped",
+      "rows": 0,
+      "note": "GraphQL moved to a paid plan; DEV and oriz.in feeds used.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "jikan",
+      "name": "Jikan",
+      "feeds": "Anime, Manga",
+      "auth": "none",
+      "state": "dropped",
+      "rows": 0,
+      "note": "Public API shut down 2026-10-01; MyAnimeList API v2 used directly.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "lastfm",
+      "name": "Last.fm",
+      "feeds": "Music",
+      "auth": "key",
+      "state": "dropped",
+      "rows": 0,
+      "note": "Read API needs Pro since 2026-12-01; replaced by ListenBrainz.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "seed",
+      "name": "me.oriz.in snapshot import",
+      "feeds": "All feeds",
+      "auth": "none",
+      "state": "snapshot",
+      "rows": 0,
+      "note": "Seeded from the last public me.oriz.in snapshots on GitHub.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "plausible",
+      "name": "Plausible",
+      "feeds": "Analytics",
+      "auth": "key",
+      "state": "dropped",
+      "rows": 0,
+      "note": "No free hosted plan; Cloudflare Web Analytics used.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "feeds": "Reddit page",
+      "auth": "manual",
+      "state": "dropped",
+      "rows": 0,
+      "note": "Anonymous JSON API blocked since 2026; static profile link only.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "feeds": "Music",
+      "auth": "oauth",
+      "state": "dropped",
+      "rows": 0,
+      "note": "Needs Premium and 6-monthly re-auth; replaced by ListenBrainz.",
+      "checkedAt": "2026-12-10T10:55:08.354Z"
+    }
+  ]
+}

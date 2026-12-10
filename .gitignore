@@ -9,3 +9,4 @@ playwright-report/
 
 # Local agent memory (never publish)
 .claude/
+public/ai/

@@ -1,0 +1,136 @@
+---
+// Header: brand, group menus (native <details>, no framework JS), theme switch and a small-screen menu.
+import { SITE } from '../data/profile.ts';
+import { navGroups } from '../lib/nav.ts';
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const groups = navGroups();
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header data-site-header class="border-b border-border bg-background/95 md:sticky md:top-0 md:z-40 md:backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
+    <a href="/" class="font-semibold tracking-tight">{SITE.name}</a>
+    <nav aria-label="Main" class="ml-2 hidden items-center gap-1 md:flex">
+      {
+        groups.map(g => (
+          <details class="nav-menu group relative">
+            <summary
+              class:list={[
+                'flex h-9 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm font-medium hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+                isCurrent(g.href) && 'bg-muted',
+              ]}
+            >
+              {g.label}
+              <span aria-hidden="true" class="text-xs text-muted-foreground">
+                ▾
+              </span>
+            </summary>
+            <div class="absolute left-0 mt-1 w-64 rounded-lg border border-border bg-popover p-2 text-popover-foreground shadow-md">
+              <ul class="grid gap-0.5">
+                {g.items.map(item => (
+                  <li>
+                    <a
+                      href={item.path}
+                      aria-current={path === item.path ? 'page' : undefined}
+                      class="block rounded-md px-3 py-2 text-sm hover:bg-muted aria-[current=page]:bg-muted aria-[current=page]:font-medium"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))
+      }
+      <a
+        href="/me/twin/"
+        class="flex h-9 items-center rounded-md px-3 text-sm font-medium hover:bg-muted"
+        aria-current={path === '/me/twin/' ? 'page' : undefined}>Ask AI</a
+      >
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <a
+        href="/account/"
+        class="hidden h-9 items-center rounded-md px-3 text-sm font-medium hover:bg-muted sm:flex"
+        aria-current={path === '/account/' ? 'page' : undefined}>Account</a
+      >
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Switch between light and dark theme"
+        title="Switch theme"
+        class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background shadow-xs hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      >
+        <svg aria-hidden="true" class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          ><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg
+        >
+        <svg aria-hidden="true" class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          ><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          ></path></svg
+        >
+      </button>
+      <details class="nav-menu relative md:hidden">
+        <summary
+          class="flex h-9 cursor-pointer list-none items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
+          aria-label="Open the site menu">Menu</summary
+        >
+        <nav
+          aria-label="Site menu"
+          class="absolute right-0 mt-1 max-h-[75vh] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-popover p-3 shadow-md"
+        >
+          <a href="/me/twin/" class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">Ask AI</a>
+          <a href="/account/" class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">Account</a>
+          {
+            groups.map(g => (
+              <div class="mt-2">
+                <p class="px-3 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{g.label}</p>
+                <ul>
+                  {g.items.map(item => (
+                    <li>
+                      <a href={item.path} class="block rounded-md px-3 py-2 text-sm hover:bg-muted">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Theme switch and menu behaviour: Esc and outside clicks close open menus.
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {}
+  });
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('details.nav-menu')];
+  for (const m of menus) {
+    m.addEventListener('toggle', () => {
+      if (m.open) for (const other of menus) if (other !== m) other.open = false;
+    });
+  }
+  document.addEventListener('click', e => {
+    for (const m of menus) if (m.open && !m.contains(e.target as Node)) m.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    for (const m of menus) {
+      if (m.open) {
+        m.open = false;
+        m.querySelector('summary')?.focus();
+      }
+    }
+  });
+</script>

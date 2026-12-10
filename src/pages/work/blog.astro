@@ -1,0 +1,29 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import { SITE } from '../../data/profile.ts';
+import { BUILD_DATE, getDevPosts, getOrizPosts } from '../../lib/data.ts';
+import { formatDate } from '../../lib/feeds.ts';
+
+const [oriz, dev] = await Promise.all([getOrizPosts(), getDevPosts()]);
+---
+
+<Site title="Writing" description="Writing by Chirag Singhal: guides on oriz.in and articles on DEV about AI tools, engineering and personal finance in India." path="/work/blog/" flag="workWriting">
+  <PageIntro title="Writing" lede="Long guides live on oriz.in. Articles live on DEV." note={`Lists read from the feeds on ${BUILD_DATE}.`} />
+  <Section title="On oriz.in">
+    {oriz.length === 0 ? (
+      <p class="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">No guides in the oriz.in feed yet. New guides appear here after the next build.</p>
+    ) : (
+      <ul class="grid gap-2">{oriz.map(p => <li><a class="font-medium underline underline-offset-4" href={p.url}>{p.title}</a> <span class="text-sm text-muted-foreground">{formatDate(p.date)}</span></li>)}</ul>
+    )}
+  </Section>
+  <Section title="On DEV">
+    {dev.length === 0 ? (
+      <p class="text-sm text-muted-foreground">No articles found.</p>
+    ) : (
+      <ul class="grid gap-2">{dev.map(p => <li><a class="font-medium underline underline-offset-4" href={p.url}>{p.title}</a> <span class="text-sm text-muted-foreground">{formatDate(p.date)}</span></li>)}</ul>
+    )}
+    <p class="mt-4 text-sm"><a class="underline underline-offset-4" href={SITE.devto}>All articles on DEV</a></p>
+  </Section>
+</Site>

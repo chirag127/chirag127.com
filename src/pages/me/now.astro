@@ -1,0 +1,24 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import StatGrid from '../../components/StatGrid.astro';
+import MediaGrid from '../../components/MediaGrid.astro';
+import { ANIME, BOOKS, CODING, HEALTH, MUSIC, PRODUCTIVITY, fmtDay, fmtNumber } from '../../lib/feeds-data.ts';
+const last = MUSIC.recent[0];
+const today = HEALTH.last7.at(-1);
+---
+
+<Site title="Now" description="What Chirag Singhal is up to right now: music, coding, reading, watching and habits." path="/me/now/" flag="meNow">
+  <PageIntro title="Now" lede="A live snapshot across my feeds." note="Feeds refresh daily; each section shows the last snapshot." />
+  <StatGrid
+    stats={[
+      { label: 'Last listened', value: last ? last.artist : 'None', note: last ? `${last.track}, ${fmtDay(last.at)}` : undefined, href: '/library/music/' },
+      { label: 'Coding, last 7 days', value: CODING.last7?.total || 'No data', href: '/me/wakatime/' },
+      { label: 'Steps, latest day', value: today ? fmtNumber(today.steps) : 'No data', note: today?.date, href: '/me/health/' },
+      { label: 'Habit dailies', value: fmtNumber(PRODUCTIVITY.dailies.length), href: '/me/productivity/' },
+    ]}
+  />
+  <Section title="Watching"><MediaGrid items={ANIME.current} limit={6} /></Section>
+  <Section title="Reading"><MediaGrid items={BOOKS.current.length > 0 ? BOOKS.current : BOOKS.planned} limit={6} /></Section>
+</Site>

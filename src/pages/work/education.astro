@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Section from '../../components/Section.astro';
+import CardList from '../../components/CardList.astro';
+import { EDUCATION, HONOURS } from '../../data/profile.ts';
+---
+
+<Site title="Education" description="Education of Chirag Singhal: B.Tech in Computer Science and Engineering (rank 1 in the branch), CBSE XII 97%, JEE Advanced 2020 AIR 11870." path="/work/education/" flag="workEducation">
+  <PageIntro title="Education" />
+  <CardList items={EDUCATION.map(e => ({ kicker: e.years, title: e.title, body: `${e.org}. ${e.note}` }))} />
+  <Section title="Honours">
+    <ul class="list-disc space-y-1.5 pl-5">{HONOURS.map(h => <li>{h}</li>)}</ul>
+  </Section>
+</Site>
