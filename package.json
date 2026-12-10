@@ -2,7 +2,7 @@
   "name": "chirag127.com",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Chirag Singhal, backend and applied AI engineer. Astro static site, Clear Paper design, served by one Cloudflare Worker with static assets.",
+  "description": "Portfolio of Chirag Singhal, backend and applied AI engineer. Astro static site served by one Cloudflare Worker with static assets.",
   "license": "MIT",
   "type": "module",
   "engines": {
